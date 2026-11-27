@@ -56,7 +56,7 @@ public class ReferenceTsvClassificationService
             classified.add(new ClassifiedRow(row.line(), row.values(), general, reasons,
                     mandarinByCharacter.get(row.values()[0]),
                     formRelationsByCharacter.getOrDefault(row.values()[0], List.of()),
-                    displayDialect(row.values()[2])));
+                    displayDialect(row.values()[2]), displayMandarin(row.values()[3])));
         }
         return new Result(COLUMNS, classified, generalCount, groups.size() - generalCount);
     }
@@ -68,6 +68,18 @@ public class ReferenceTsvClassificationService
             String standard = pinyin.trim().toLowerCase(Locale.ROOT).replace("eo", "ọ").replace("oe", "ọ");
             return LACPinyin.tryOf(KeyboardPinyin.of(standard), LACPinyin.KeyboardScheme.GON)
                     .getValueDirectly("TSV 中的方言拼音无效：" + pinyin).toRPinyin().toHandleString();
+        }
+        catch (RuntimeException ignored)
+        {
+            return pinyin;
+        }
+    }
+
+    private String displayMandarin(String pinyin)
+    {
+        try
+        {
+            return HanPinyin.of(pinyin.trim()).getRead().toString();
         }
         catch (RuntimeException ignored)
         {
@@ -148,6 +160,7 @@ public class ReferenceTsvClassificationService
     }
 
     public record ClassifiedRow(int line, String[] values, boolean general, List<String> reasons,
-                                List<String> mandarinReadings, List<String> formRelations, String dialectDisplay) {}
+                                List<String> mandarinReadings, List<String> formRelations,
+                                String dialectDisplay, String mandarinDisplay) {}
     public record Result(List<String> columns, List<ClassifiedRow> rows, int generalCount, int specialCount) {}
 }
