@@ -10,11 +10,4 @@ public interface UserSettingMapper
 
     void upsertKeyboardScheme(@Param("userId") Integer userId, @Param("value") String value);
 
-    void ensureVersion(@Param("userId") Integer userId);
-
-    Long getVersion(@Param("userId") Integer userId);
-
-    Long lockVersion(@Param("userId") Integer userId);
-
-    void incrementVersion(@Param("userId") Integer userId);
 }

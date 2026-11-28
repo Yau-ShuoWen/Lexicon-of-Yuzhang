@@ -115,10 +115,7 @@ public class AdminUserController
         UserEntity user = requireUser(userId);
         if (change == null || !("gon".equals(change.lacKeyboardScheme()) || "yzc".equals(change.lacKeyboardScheme())))
             throw new IllegalArgumentException("键盘方案无效");
-        settings.ensureVersion(userId);
-        settings.lockVersion(userId);
         settings.upsertKeyboardScheme(userId, change.lacKeyboardScheme());
-        settings.incrementVersion(userId);
         return APIResponse.success(details(user));
     }
 

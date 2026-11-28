@@ -12,16 +12,4 @@
         VALUES (#{userId}, 'lacKeyboardScheme', #{value})
         ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)
     </insert>
-    <insert id="ensureVersion">
-        INSERT IGNORE INTO NC.user_setting_version (user_id, version) VALUES (#{userId}, 0)
-    </insert>
-    <select id="getVersion" resultType="java.lang.Long">
-        SELECT version FROM NC.user_setting_version WHERE user_id = #{userId}
-    </select>
-    <select id="lockVersion" resultType="java.lang.Long">
-        SELECT version FROM NC.user_setting_version WHERE user_id = #{userId} FOR UPDATE
-    </select>
-    <update id="incrementVersion">
-        UPDATE NC.user_setting_version SET version = version + 1 WHERE user_id = #{userId}
-    </update>
 </mapper>

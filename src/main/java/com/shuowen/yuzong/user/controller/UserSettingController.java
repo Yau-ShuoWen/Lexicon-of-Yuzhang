@@ -29,17 +29,12 @@ public class UserSettingController
             @RequestHeader(value = "X-Auth-Token", required = false) String token,
             @RequestBody JsonNode body)
     {
-        if (body == null || !body.isObject() || body.size() != 2
+        if (body == null || !body.isObject() || body.size() != 1
                 || !body.has("lacKeyboardScheme") || !body.get("lacKeyboardScheme").isTextual()
                 || !("gon".equals(body.get("lacKeyboardScheme").textValue())
                 || "yzc".equals(body.get("lacKeyboardScheme").textValue()))
-                || !body.has("version") || !body.get("version").isIntegralNumber()
-                || !body.get("version").canConvertToLong()
-                || body.get("version").longValue() < 0)
             throw new IllegalArgumentException("设置内容无效");
-        var change = new UserSettingService.Change(
-                body.get("lacKeyboardScheme").textValue(),
-                body.get("version").longValue());
+        var change = new UserSettingService.Change(body.get("lacKeyboardScheme").textValue());
         return APIResponse.success(settings.update(token, change));
     }
 }
