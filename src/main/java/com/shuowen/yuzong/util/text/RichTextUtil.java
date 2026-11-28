@@ -7,12 +7,15 @@ import com.shuowen.yuzong.util.tuple.Twin;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.ArrayList;
+import java.util.List;
 
 public class RichTextUtil
 {
     private RichTextUtil()
     {
     }
+    private static final Pattern EXAMPLE_BLOCK = Pattern.compile("(?m)^\\{ex}\\r?\\n[\\s\\S]*?^\\{/ex}[ \\t]*(?=\\r?\\n|$)");
 
     /**
      * @param text      需要处理的字段
@@ -26,8 +29,20 @@ public class RichTextUtil
     {
         String s = text.toString();
 
-        s = TextPinyinIPA.format(s, data, developer, dict, isfromDB);
+        List<String> examples = new ArrayList<>();
+        Matcher exampleMatcher = EXAMPLE_BLOCK.matcher(s);
+        StringBuffer protectedText = new StringBuffer();
+        while (exampleMatcher.find())
+        {
+            String placeholder = "\uE000EX" + examples.size() + "\uE001";
+            examples.add(exampleMatcher.group());
+            exampleMatcher.appendReplacement(protectedText, Matcher.quoteReplacement(placeholder));
+        }
+        exampleMatcher.appendTail(protectedText);
+        s = TextPinyinIPA.format(protectedText.toString(), data, developer, dict, isfromDB);
         s = handleAnnotation(s);
+        for (int i = 0; i < examples.size(); i++)
+            s = s.replace("\uE000EX" + i + "\uE001", examples.get(i));
 
         return UString.of(s);
         //TODO
