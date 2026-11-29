@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class ScTcLabController
 {
     private static final String KEY = "developer-sc-tc-lab-v1";
+    private static final String RICH_TEXT_KEY = "developer-rich-text-lab-v1";
 
     @GetMapping
     public APIResponse<String> read()
@@ -28,6 +29,20 @@ public class ScTcLabController
     public APIResponse<Void> write(@RequestBody ScTcText value)
     {
         KV.set(KEY, JsonTool.toJson(value));
+        return APIResponse.success();
+    }
+
+    @GetMapping("/rich-text")
+    public APIResponse<String> readRichText()
+    {
+        return APIResponse.success(KV.get(RICH_TEXT_KEY));
+    }
+
+    @PostMapping("/rich-text")
+    @Transactional
+    public APIResponse<Void> writeRichText(@RequestBody String value)
+    {
+        KV.set(RICH_TEXT_KEY, value);
         return APIResponse.success();
     }
 }
