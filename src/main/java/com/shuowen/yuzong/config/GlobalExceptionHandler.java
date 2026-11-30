@@ -31,6 +31,18 @@ public class GlobalExceptionHandler
         return failure(exception.getCode(), exception.getMessage());
     }
 
+    @ExceptionHandler(InvalidPinyinException.class)
+    public ResponseEntity<APIResponse<Void>> handleInvalidPinyin(InvalidPinyinException exception)
+    {
+        return failure(HTTPCode.InvalidPinyin, exception.getMessage());
+    }
+
+    @ExceptionHandler(IllegalStringException.class)
+    public ResponseEntity<APIResponse<Void>> handleIllegalString(IllegalStringException exception)
+    {
+        return failure(HTTPCode.InvalidScTcText, exception.getMessage());
+    }
+
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<APIResponse<Void>> handleJsonError(HttpMessageNotReadableException exception)
     {
