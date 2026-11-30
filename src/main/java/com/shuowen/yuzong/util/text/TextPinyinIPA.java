@@ -251,7 +251,7 @@ public class TextPinyinIPA
                 block.add(
                         "yzcIPA",
                         "國際音標",
-                        formatIPAValue(defaultIPA.handleIfExistAndGet(Object::toString, "—"))
+                        defaultIPA.handleIfExistAndGet(Object::toString, "—")
                 );
 
                 if (!dict.isEmpty()) // 没有字典上下文，就是标准模式，不处理
@@ -267,7 +267,7 @@ public class TextPinyinIPA
                 block.add(
                         "yzcIPA",
                         "國際音標",
-                        formatIPAValue(defaultIPA.handleIfExistAndGet(Object::toString, "—"))
+                        defaultIPA.handleIfExistAndGet(Object::toString, "—")
                 );
 
                 if (allDictionaryVersions)
@@ -380,20 +380,8 @@ public class TextPinyinIPA
                     ? dictGroup.getName(DictCode.of(central.toString()), Language.TC)
                     : derivedVersionName(dictGroup, central, version);
 
-            block.add("dictIPA", versionName, formatIPAValue(ipaText));
+            block.add("dictIPA", versionName, ipaText);
         }
-    }
-
-    private static String formatIPAValue(String value)
-    {
-        if (value == null || value.isBlank() || "—".equals(value)) return "—";
-        StringBuilder formatted = new StringBuilder();
-        for (String syllable : value.trim().split("\\s+"))
-        {
-            if (formatted.length() > 0) formatted.append(' ');
-            formatted.append("[-").append(syllable).append(']');
-        }
-        return formatted.toString();
     }
 
     private static String derivedVersionName(
