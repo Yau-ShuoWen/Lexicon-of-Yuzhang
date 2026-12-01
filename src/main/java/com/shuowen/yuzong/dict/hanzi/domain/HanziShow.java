@@ -35,6 +35,7 @@ public class HanziShow
     public static class Pronunciation
     {
         private RPinyin pinyin;
+        private String pinyinBlock;
         private UString tag;
         private List<MandarinPronunciation> mandarin;
         private final List<Word> words = new ArrayList<>();
@@ -90,6 +91,8 @@ public class HanziShow
             {
                 var value = new Pronunciation();
                 value.pinyin = dialect.trustedCreatePinyin(source.getPinyin().toString()).toRPinyin();
+                value.pinyinBlock = TextPinyinIPA.format("[" + source.getPinyin() + "]", config,
+                        false, Maybe.nothing(), true);
                 value.tag = source.getTag().get(config.getLanguage());
 
                 List<Integer> ids = automatic && source.getMandarin().isEmpty()
