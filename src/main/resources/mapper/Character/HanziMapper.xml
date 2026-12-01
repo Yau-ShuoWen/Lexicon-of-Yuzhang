@@ -30,6 +30,9 @@
     <select id="getAllHanzi" resultType="com.shuowen.yuzong.dict.hanzi.model.HanziEntity">
         SELECT <include refid="fields"/>
     </select>
+    <select id="getRandomCandidates" resultType="com.shuowen.yuzong.dict.hanzi.model.HanziEntity">
+        SELECT id, sc, tc, special FROM NC.${dialect}_hanzi WHERE special IN (0, 1)
+    </select>
     <select id="listForEditor" resultType="com.shuowen.yuzong.dict.hanzi.model.HanziEntity">
         SELECT main.id, main.sc, main.tc, main.pinyin, main.note
         FROM NC.${dialect}_hanzi main

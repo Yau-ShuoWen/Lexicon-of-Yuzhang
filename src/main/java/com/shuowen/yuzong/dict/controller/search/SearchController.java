@@ -34,13 +34,16 @@ public class SearchController
     @Autowired
     CiyuService c;
 
+    @Autowired
+    RandomSearchService randomSearch;
+
     /**
      * 适用于搜索时候整合所有信息列成一个列表供选择，所以这里的结果集是可插拔的
      */
     @GetMapping ("{l}/{d}/query")
     public APIResponse<List<List<SearchResult>>> search(@PathVariable Dialect d, @PathVariable Language l, @RequestParam UString query)
     {
-        if (query.contentEquals("random")) return APIResponse.success(List.of(c.getCiyuRandom(l, d)));
+        if (query.contentEquals("random")) return APIResponse.success(List.of(randomSearch.draw(l, d)));
 
         var hanzi = h.getHanziSearchInfo(query, l, d);
         var ciyu = c.getCiyuSearchInfo(query, l, d);

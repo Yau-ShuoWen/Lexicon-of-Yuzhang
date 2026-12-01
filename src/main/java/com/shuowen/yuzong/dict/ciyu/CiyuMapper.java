@@ -39,13 +39,11 @@ public interface CiyuMapper
      */
     List<CiyuSimilar> findCiyuSimilarByWordId(Integer id, String dialect);
 
-    /**
-     * 随机寻找一条特殊的数据
-     */
-    Integer getSpecialWordIdByRandom(String dialect);
+    @Select("SELECT id FROM NC.${dialect}_word WHERE special = 0")
+    List<Integer> getNormalWordIds(String dialect);
 
-    @Select("SELECT id FROM NC.${dialect}_word WHERE special != 0")
-    List<Integer> getAllSpecialWordId(String dialect);
+    @Select("SELECT id FROM NC.${dialect}_word WHERE special BETWEEN 1 AND 4")
+    List<Integer> getSpecialWordIds(String dialect);
 
     /**
      * 查找唯一键

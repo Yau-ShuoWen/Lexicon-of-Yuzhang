@@ -77,11 +77,8 @@ public class CiyuService
         return CiyuShow.of(CiyuItem.of(entity, l), op);
     }
 
-    public List<SearchResult> getCiyuRandom(Language l, Dialect d)
+    public List<SearchResult> getCiyuRandom(int id, Language l, Dialect d)
     {
-        var ids = cy.getAllSpecialWordId(d.toString());
-        int id = ids.get(new Random().nextInt(ids.size()));
-
         var answer = CiyuItem.listOf(cy.findCiyuByWordId(id, d.toString()), l);
 
         return ListTool.mapping(answer,

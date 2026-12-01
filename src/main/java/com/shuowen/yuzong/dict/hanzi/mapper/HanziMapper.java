@@ -16,6 +16,7 @@ public interface HanziMapper
     List<HanziEntity> findHanziByScOrTc(String hanzi, String lang, String dialect);
     Set<HanziEntity> findHanziByScTcBatch(Set<String> hanzi, String dialect);
     List<HanziEntity> getAllHanzi(String dialect);
+    List<HanziEntity> getRandomCandidates(String dialect);
     List<HanziEntity> listForEditor(@Param("dialect") String dialect, @Param("afterId") Integer afterId,
                                    @Param("characters") List<String> characters, @Param("syllable") String syllable,
                                    @Param("tone") Integer tone, @Param("limit") int limit);
