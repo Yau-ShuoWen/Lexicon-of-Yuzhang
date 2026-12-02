@@ -8,6 +8,7 @@ import com.shuowen.yuzong.linguistics.pinyinv2.UniPinyin;
 import com.shuowen.yuzong.linguistics.util.*;
 import com.shuowen.yuzong.util.core.Dialect;
 import com.shuowen.yuzong.util.err.InvalidPinyinException;
+import com.shuowen.yuzong.util.ext.other.ObjectTool;
 import com.shuowen.yuzong.util.text.StringRef;
 import com.shuowen.yuzong.util.text.StringTool;
 import com.shuowen.yuzong.util.tuple.Either;
@@ -361,11 +362,6 @@ public class LACPinyin extends UniPinyin
         return yindiao.fold(YinDiao::getMark, BianDiao::getMark);
     }
 
-    private String getArrow()
-    {
-        return yindiao.fold(YinDiao::getArrow, BianDiao::getArrow);
-    }
-
     @Override
     public String getWeight()
     {
@@ -472,7 +468,6 @@ public class LACPinyin extends UniPinyin
             s = s.replace("ọ", "ö");
 
             s = s.replace("e", "ë");
-          //  s = s.replace("ẹ", "e");
 
             String t = p.getMark();
 
@@ -492,19 +487,10 @@ public class LACPinyin extends UniPinyin
      */
     private static class LACKeyboard
     {
-        public static KeyboardPinyin format(LACPinyin p)
-        {
-            return format(p, KeyboardScheme.GON);
-        }
 
         public static KeyboardPinyin format(LACPinyin p, KeyboardScheme scheme)
         {
             return KeyboardPinyin.of(handleFormat(p, scheme));
-        }
-
-        public static String handleFormat(LACPinyin p)
-        {
-            return handleFormat(p, KeyboardScheme.GON);
         }
 
         public static String handleFormat(LACPinyin p, KeyboardScheme scheme)
@@ -539,11 +525,6 @@ public class LACPinyin extends UniPinyin
                 '̏', "7"
         );
 
-        public static SplitedPinyin normalize(KeyboardPinyin p)
-        {
-            return normalize(p, KeyboardScheme.GON);
-        }
-
         public static SplitedPinyin normalize(KeyboardPinyin p, KeyboardScheme scheme)
         {
             if (p.getTone().isEmpty()) p = ToneParser.parse(p.getSyll(), tones);
@@ -555,15 +536,15 @@ public class LACPinyin extends UniPinyin
             if (scheme == KeyboardScheme.YZC)
             {
                 s = s
+                        .replace("ê", "ë")
                         .replace("ee", "ẹ")
-                        .replace("oe", "ọ");
+                        .replace("eo", "ọ").replace("oe", "ọ");
             }
             else
             {
-                // ee → ë , e → ẹ
                 s = s
-                        .replace("ee", "ë")
-                        .replace("e","ẹ").replace("ir", "ẹ")
+                        .replace("ee", "ë").replace("ê", "ë") // ee ê → ë
+                        .replace("e", "ẹ").replace("ir", "ẹ") // e ir → ẹ
                         .replace("eo", "ọ").replace("oe", "ọ");
             }
 
@@ -571,7 +552,8 @@ public class LACPinyin extends UniPinyin
             // 特殊汉字
             s = s.replace("fui", "fẹi").replace("fi", "fẹi");
 
-            s = s.replace("ê", "e").replace("ë", "e");
+            // 恢复 ë 的转义
+            s = s.replace("ë", "e");
 
             s = PinyinCommon.e_ZCS(s);
             s = PinyinCommon.e_Ng(s);
@@ -599,6 +581,8 @@ public class LACPinyin extends UniPinyin
             s = s.replaceAll("ian$", "ien"); // 用$防止iang
             s = s.replace("üan", "üon");
             s = s.replace("uen", "un");
+            s = s.replace("üŋ", "iuŋ");
+
 
             var t = p.getTone();
 
@@ -622,16 +606,18 @@ public class LACPinyin extends UniPinyin
     {
         private static String format(LACPinyin p)
         {
-            String syllable = p.yinjieOrDandu.fold(DanDu::toString, y -> {
+            String syllable = p.yinjieOrDandu.fold(DanDu::toString, y ->
+            {
                 String s = y.toString();
                 if (y.shengmu != ShengMu.$) return s;
 
                 if (y.jiemu == JieMu.i)
                 {
                     String rest = s.substring(1);
-                    if (rest.startsWith("a") || rest.startsWith("o") || rest.startsWith("ọ")
-                            || rest.startsWith("e") || rest.startsWith("ẹ")) return "y" + rest;
-                    if (rest.equals("u") || rest.equals("ut") || rest.equals("uk")) return "yiu" + rest.substring(1);
+                    if (StringTool.existStartWith(rest, "a", "o", "ọ", "e", "ẹ", "uŋ"))
+                        return "y" + rest;
+                    if (ObjectTool.existEqual(rest, "u", "ut", "uk"))
+                        return "yiu" + rest.substring(1);
                     return "yi" + rest;
                 }
                 if (y.jiemu == JieMu.u)

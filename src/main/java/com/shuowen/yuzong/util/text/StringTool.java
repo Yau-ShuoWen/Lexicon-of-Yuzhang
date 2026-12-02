@@ -214,4 +214,10 @@ public class StringTool
 
         return s.substring(0, index) + ch + s.substring(index);
     }
+
+    public static Boolean existStartWith(String str, String... patterns)
+    {
+        for (String pattern : patterns) if (str.startsWith(pattern)) return true;
+        return false;
+    }
 }
