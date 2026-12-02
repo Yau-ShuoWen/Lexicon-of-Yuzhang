@@ -99,7 +99,7 @@ public class HanziUpdate
         entity.setSc(hanzi.getSc().toString());
         entity.setTc(hanzi.getTc().toString());
         entity.setPinyin(JsonTool.toJson(normalized, "[]"));
-        ObjectTool.asserts(Range.close(0, 4).contains(special), "特殊性标记无效");
+        ObjectTool.asserts(Range.close(0, 3).contains(special), "特殊性标记无效");
         entity.setSpecial(special);
         entity.setNote(JsonTool.toJson(ListTool.mapping(note, i -> Pair.of(
                 i.getLeft(),
