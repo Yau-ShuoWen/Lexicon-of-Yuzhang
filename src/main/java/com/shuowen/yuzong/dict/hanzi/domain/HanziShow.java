@@ -37,6 +37,7 @@ public class HanziShow
         private RPinyin pinyin;
         private String pinyinBlock;
         private UString tag;
+        private UString note;
         private List<MandarinPronunciation> mandarin;
         private final List<Word> words = new ArrayList<>();
     }
@@ -94,6 +95,8 @@ public class HanziShow
                 value.pinyinBlock = TextPinyinIPA.format("[" + source.getPinyin() + "]", config,
                         false, Maybe.nothing(), true);
                 value.tag = source.getTag().get(config.getLanguage());
+                value.note = source.getNote() == null ? null : RichTextUtil.format(
+                        source.getNote().get(config.getLanguage()), config, false, Maybe.nothing(), true);
 
                 List<Integer> ids = automatic && source.getMandarin().isEmpty()
                         ? List.of(candidates.get(0).getMandarinId()) : source.getMandarin();

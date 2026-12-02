@@ -65,7 +65,8 @@ public class HanziUpdate
         var storedPinyin = JsonTool.<List<HanziPronunciation>>readJson(entity.getPinyin(), new TypeReference<>() {});
         pinyin = ListTool.mapping(storedPinyin, item -> new HanziPronunciation(
                 dialect.trustedCreatePinyin(item.getPinyin().toString()).toKeyboardPinyin(),
-                item.getCode(), item.getTag(), item.getMandarin()));
+                item.getCode(), item.getTag(), item.getMandarin(),
+                item.getNote() == null ? null : item.getNote().map(str -> TextPinyinIPA.transferPinyin(str, dialect, true))));
         special = entity.getSpecial();
         this.similar = ListTool.mapping(similar, Similar::new);
         note = ListTool.mapping(
@@ -83,7 +84,12 @@ public class HanziUpdate
         ObjectTool.asserts(id != null, "缺少汉字编号");
         ObjectTool.asserts(pinyin != null && !pinyin.isEmpty(), "至少需要一个拼音");
 
-        var normalized = ListTool.mapping(pinyin, i -> i.normalize(dialect));
+        var normalized = ListTool.mapping(pinyin, i -> {
+            var item = i.normalize(dialect);
+            if (item.getNote() != null)
+                item.setNote(item.getNote().map(str -> TextPinyinIPA.transferPinyin(str, dialect, false)));
+            return item;
+        });
         var unique = new HashSet<String>();
         for (var item : normalized)
             ObjectTool.asserts(unique.add(item.getPinyin().toString()), "同一个汉字不能包含重复拼音");
