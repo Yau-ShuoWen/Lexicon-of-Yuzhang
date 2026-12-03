@@ -35,7 +35,7 @@ public class AlphabetController
     @GetMapping ("/table/new/{a}/{l}")
     public APIResponse<AlphabetTable> getTheTable(@PathVariable Alphabet a, @PathVariable Language l)
     {
-        return APIResponse.success(new AlphabetTable(m.getPinyinTable(a.getCode()), a, l));
+        return APIResponse.success(new AlphabetTable(m.getPinyinTable(a.getCode()), l));
     }
 
     @GetMapping ("/trans/{a}/{l}")

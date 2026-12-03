@@ -7,7 +7,6 @@ import com.shuowen.yuzong.util.ext.other.ObjectTool;
 import com.shuowen.yuzong.util.text.ScTcText;
 import com.shuowen.yuzong.util.text.UString;
 import com.shuowen.yuzong.util.tuple.Pair;
-import com.shuowen.yuzong.ysw.linguistic.Alphabet;
 import lombok.Data;
 
 import java.util.ArrayList;
@@ -27,15 +26,11 @@ public class AlphabetTable
         final String standard;  // 标准拼音
         final String id;        // 调用地址 initial-b（声母b） last-ang（韵母ang）
 
-        private Item(String standard, String code, Alphabet d)
+        private Item(String standard, String code)
         {
             this.exist = !"-".equals(standard);
-            this.standard = exist ? (
-                    d.getLatin() ? String.format("[%s]", standard) : standard
-            ) : "-";
+            this.standard = standard;
             this.id = exist ? code + "-" + standard : "-";
-
-            // d 暂时不用
         }
     }
 
@@ -46,11 +41,11 @@ public class AlphabetTable
     {
         final List<Item> item = new ArrayList<>();
 
-        public Group(List<String> standards, String code, Alphabet d)
+        public Group(List<String> standards, String code)
         {
             int size = ObjectTool.assertEqual(standards.size());
             for (int i = 0; i < size; i++)
-                item.add(new Item(standards.get(i), code, d));
+                item.add(new Item(standards.get(i), code));
         }
     }
 
@@ -61,10 +56,10 @@ public class AlphabetTable
         final List<Group> group = new ArrayList<>();
 
 
-        public Line(List<List<String>> data, String code, Alphabet d)
+        public Line(List<List<String>> data, String code)
         {
             for (var standard : data)
-                group.add(new Group(standard, code, d));
+                group.add(new Group(standard, code));
         }
     }
 
@@ -76,20 +71,20 @@ public class AlphabetTable
         String code;
         List<Line> line;
 
-        public Grid(Pair<Map<String, String>, List<List<List<String>>>> data, Alphabet d,Language l)
+        public Grid(Pair<Map<String, String>, List<List<List<String>>>> data, Language l)
         {
             var gridData = data.getLeft();
             name = ScTcText.get(gridData.get("name"),l);
             code = gridData.get("code");
-            line = ListTool.mapping(data.getRight(), i -> new Line(i, code, d));
+            line = ListTool.mapping(data.getRight(), i -> new Line(i, code));
         }
     }
 
     private final List<Grid> table;
 
-    public AlphabetTable(String json,Alphabet a,Language l)
+    public AlphabetTable(String json, Language l)
     {
         var data=readJson(json,new TypeReference<List<Pair<Map<String, String>, List<List<List<String>>>>>>() {});
-        table = ListTool.mapping(data,i -> new Grid(i, a, l));
+        table = ListTool.mapping(data,i -> new Grid(i, l));
     }
 }
