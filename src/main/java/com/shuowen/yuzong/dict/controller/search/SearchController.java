@@ -13,6 +13,7 @@ import com.shuowen.yuzong.util.core.Language;
 import com.shuowen.yuzong.util.ext.list.ListTool;
 import com.shuowen.yuzong.util.err.APIException;
 import com.shuowen.yuzong.util.text.ScTcText;
+import com.shuowen.yuzong.util.text.DictionaryVariants;
 import com.shuowen.yuzong.util.text.UChar;
 import com.shuowen.yuzong.util.text.UString;
 import com.shuowen.yuzong.util.tuple.APIResponse;
@@ -45,6 +46,8 @@ public class SearchController
     {
         if (query.contentEquals("random")) return APIResponse.success(List.of(randomSearch.draw(l, d)));
 
+        query = UString.of(DictionaryVariants.normalizeQuery(query.toString()));
+
         var hanzi = h.getHanziSearchInfo(query, l, d);
         var ciyu = c.getCiyuSearchInfo(query, l, d);
 
@@ -70,7 +73,7 @@ public class SearchController
         try
         {
             return APIResponse.success(h.getHanziDetailInfo(
-                    UChar.of(query), l, d, new PinyinConfig(l, d, syllableStyle, toneStyle)
+                    UChar.of(DictionaryVariants.normalizeQuery(query)), l, d, new PinyinConfig(l, d, syllableStyle, toneStyle)
             ));
         } catch (NoSuchElementException e)
         {
@@ -88,7 +91,7 @@ public class SearchController
         try
         {
             return APIResponse.success(c.getCiyuDetailInfo(
-                    query, l, d,
+                    UString.of(DictionaryVariants.normalizeQuery(query.toString())), l, d,
                     new PinyinConfig(l, d, syllableStyle, toneStyle)
             ));
         } catch (NoSuchElementException e)

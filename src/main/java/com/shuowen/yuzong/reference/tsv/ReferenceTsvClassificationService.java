@@ -4,18 +4,11 @@ import com.shuowen.yuzong.linguistics.Mandarin.HanPinyin;
 import com.shuowen.yuzong.linguistics.pinyinv2.lac.LACPinyin;
 import com.shuowen.yuzong.linguistics.util.KeyboardPinyin;
 import com.shuowen.yuzong.util.text.ScTcCharacterConverter;
-import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -42,7 +35,7 @@ public class ReferenceTsvClassificationService
             reasonsByCharacter.put(entry.getKey(), reasons(entry.getKey(), entry.getValue(), mandarin));
             if (entry.getKey().codePointCount(0, entry.getKey().length()) == 1)
             {
-                var forms = ScTcCharacterConverter.lookup(entry.getKey());
+                var forms = ReferenceCharacterForms.lookup(entry.getKey());
                 if (!isOneToOne(forms)) formRelationsByCharacter.put(entry.getKey(), formRelations(forms));
             }
         }
@@ -96,7 +89,8 @@ public class ReferenceTsvClassificationService
         }
         else
         {
-            var forms = ScTcCharacterConverter.lookup(character);
+            var forms = ReferenceCharacterForms.lookup(character);
+            if (!ReferenceCharacterForms.normalize(character).equals(character)) reasons.add("异体字入口");
             if (!isOneToOne(forms)) reasons.add("简繁非一一对应");
 
             if (mandarin.isEmpty()) reasons.add("普通话读音未收录");
@@ -116,7 +110,7 @@ public class ReferenceTsvClassificationService
     private List<String> mandarinReadings(String character)
     {
         if (character.codePointCount(0, character.length()) != 1) return List.of();
-        var forms = ScTcCharacterConverter.lookup(character);
+        var forms = ReferenceCharacterForms.lookup(character);
         Set<String> shapes = new HashSet<>();
         shapes.add(character);
         forms.simplified().forEach(ch -> shapes.add(ch.toString()));
@@ -133,8 +127,8 @@ public class ReferenceTsvClassificationService
         if (forms.simplified().size() != 1 || forms.traditional().size() != 1) return false;
         String simplified = forms.simplified().get(0).toString();
         String traditional = forms.traditional().get(0).toString();
-        var fromSimplified = ScTcCharacterConverter.lookup(simplified);
-        var fromTraditional = ScTcCharacterConverter.lookup(traditional);
+        var fromSimplified = ReferenceCharacterForms.lookup(simplified);
+        var fromTraditional = ReferenceCharacterForms.lookup(traditional);
         return fromSimplified.simplified().equals(forms.simplified())
                 && fromSimplified.traditional().equals(forms.traditional())
                 && fromTraditional.simplified().equals(forms.simplified())
@@ -146,13 +140,13 @@ public class ReferenceTsvClassificationService
         Set<String> details = new java.util.LinkedHashSet<>();
         for (var simplified : forms.simplified())
         {
-            var related = ScTcCharacterConverter.lookup(simplified.toString());
+            var related = ReferenceCharacterForms.lookup(simplified.toString());
             details.add("简体 " + simplified + " → 繁体 " +
                     related.traditional().stream().map(Object::toString).collect(java.util.stream.Collectors.joining("、")));
         }
         for (var traditional : forms.traditional())
         {
-            var related = ScTcCharacterConverter.lookup(traditional.toString());
+            var related = ReferenceCharacterForms.lookup(traditional.toString());
             details.add("繁体 " + traditional + " → 简体 " +
                     related.simplified().stream().map(Object::toString).collect(java.util.stream.Collectors.joining("、")));
         }
