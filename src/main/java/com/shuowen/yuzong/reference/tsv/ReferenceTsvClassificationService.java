@@ -4,6 +4,7 @@ import com.shuowen.yuzong.linguistics.Mandarin.HanPinyin;
 import com.shuowen.yuzong.linguistics.pinyinv2.lac.LACPinyin;
 import com.shuowen.yuzong.linguistics.util.KeyboardPinyin;
 import com.shuowen.yuzong.util.text.ScTcCharacterConverter;
+import com.shuowen.yuzong.util.text.ReviewedCharacterForms;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -36,6 +37,10 @@ public class ReferenceTsvClassificationService
             if (entry.getKey().codePointCount(0, entry.getKey().length()) == 1)
             {
                 var forms = ReferenceCharacterForms.lookup(entry.getKey());
+                var reviewed = ReviewedCharacterForms.find(ReferenceCharacterForms.normalize(entry.getKey()));
+                if (reviewed != null)
+                    System.out.printf("[简繁异体/汉字表] 原字=%s 审核依据=%s 简体=%s 繁体=%s 异体=%s%n",
+                            entry.getKey(), reviewed.source(), forms.simplified(), forms.traditional(), forms.variants());
                 if (!isOneToOne(forms)) formRelationsByCharacter.put(entry.getKey(), formRelations(forms));
             }
         }

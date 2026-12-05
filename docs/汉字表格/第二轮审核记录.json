@@ -1,0 +1,1053 @@
+{
+  "source": "简繁异体第二轮审核意见.md",
+  "reviews": [
+    {
+      "character": "丑",
+      "decision": "通过",
+      "note": "",
+      "simplified": "丑",
+      "traditional": "醜、丑",
+      "variant": ""
+    },
+    {
+      "character": "丰",
+      "decision": "通过",
+      "note": "",
+      "simplified": "丰",
+      "traditional": "豐",
+      "variant": ""
+    },
+    {
+      "character": "买",
+      "decision": "通过",
+      "note": "",
+      "simplified": "买",
+      "traditional": "買",
+      "variant": "𧹒"
+    },
+    {
+      "character": "了",
+      "decision": "通过",
+      "note": "",
+      "simplified": "了",
+      "traditional": "了、瞭",
+      "variant": ""
+    },
+    {
+      "character": "云",
+      "decision": "通过",
+      "note": "",
+      "simplified": "云",
+      "traditional": "雲、云",
+      "variant": ""
+    },
+    {
+      "character": "亘",
+      "decision": "通过",
+      "note": "",
+      "simplified": "亘",
+      "traditional": "亙",
+      "variant": ""
+    },
+    {
+      "character": "仆",
+      "decision": "打回",
+      "note": "仆buyao",
+      "simplified": "仆",
+      "traditional": "僕",
+      "variant": ""
+    },
+    {
+      "character": "余",
+      "decision": "通过",
+      "note": "",
+      "simplified": "余",
+      "traditional": "餘、余",
+      "variant": ""
+    },
+    {
+      "character": "佣",
+      "decision": "通过",
+      "note": "",
+      "simplified": "佣",
+      "traditional": "傭",
+      "variant": ""
+    },
+    {
+      "character": "修",
+      "decision": "通过",
+      "note": "",
+      "simplified": "修",
+      "traditional": "修",
+      "variant": "脩"
+    },
+    {
+      "character": "僵",
+      "decision": "通过",
+      "note": "",
+      "simplified": "僵",
+      "traditional": "僵",
+      "variant": "殭"
+    },
+    {
+      "character": "冲",
+      "decision": "通过",
+      "note": "",
+      "simplified": "冲",
+      "traditional": "衝、沖",
+      "variant": ""
+    },
+    {
+      "character": "几",
+      "decision": "通过",
+      "note": "",
+      "simplified": "几",
+      "traditional": "幾、几",
+      "variant": ""
+    },
+    {
+      "character": "划",
+      "decision": "打回",
+      "note": "划buyao",
+      "simplified": "划",
+      "traditional": "劃",
+      "variant": "㓰"
+    },
+    {
+      "character": "别",
+      "decision": "通过",
+      "note": "",
+      "simplified": "别",
+      "traditional": "別、彆",
+      "variant": ""
+    },
+    {
+      "character": "制",
+      "decision": "通过",
+      "note": "",
+      "simplified": "制",
+      "traditional": "制、製",
+      "variant": ""
+    },
+    {
+      "character": "千",
+      "decision": "通过",
+      "note": "",
+      "simplified": "千",
+      "traditional": "千、韆",
+      "variant": ""
+    },
+    {
+      "character": "卜",
+      "decision": "通过",
+      "note": "",
+      "simplified": "卜",
+      "traditional": "卜、蔔",
+      "variant": ""
+    },
+    {
+      "character": "卷",
+      "decision": "通过",
+      "note": "",
+      "simplified": "卷",
+      "traditional": "卷、捲",
+      "variant": ""
+    },
+    {
+      "character": "历",
+      "decision": "通过",
+      "note": "",
+      "simplified": "历",
+      "traditional": "歷、曆",
+      "variant": ""
+    },
+    {
+      "character": "只",
+      "decision": "通过",
+      "note": "",
+      "simplified": "只",
+      "traditional": "只、隻、祇",
+      "variant": ""
+    },
+    {
+      "character": "台",
+      "decision": "通过",
+      "note": "",
+      "simplified": "台",
+      "traditional": "臺、檯、颱、台",
+      "variant": ""
+    },
+    {
+      "character": "同",
+      "decision": "通过",
+      "note": "",
+      "simplified": "同",
+      "traditional": "同、衕",
+      "variant": ""
+    },
+    {
+      "character": "后",
+      "decision": "通过",
+      "note": "",
+      "simplified": "后",
+      "traditional": "後、后",
+      "variant": ""
+    },
+    {
+      "character": "咸",
+      "decision": "通过",
+      "note": "",
+      "simplified": "咸",
+      "traditional": "鹹、咸",
+      "variant": ""
+    },
+    {
+      "character": "哄",
+      "decision": "通过",
+      "note": "",
+      "simplified": "哄",
+      "traditional": "哄、鬨",
+      "variant": ""
+    },
+    {
+      "character": "团",
+      "decision": "通过",
+      "note": "",
+      "simplified": "团",
+      "traditional": "團、糰",
+      "variant": ""
+    },
+    {
+      "character": "坐",
+      "decision": "打回",
+      "note": "坐就是坐，座就是座，兩者不要有簡繁關係",
+      "simplified": "坐",
+      "traditional": "坐",
+      "variant": ""
+    },
+    {
+      "character": "奸",
+      "decision": "通过",
+      "note": "",
+      "simplified": "奸",
+      "traditional": "奸、姦",
+      "variant": ""
+    },
+    {
+      "character": "尝",
+      "decision": "通过",
+      "note": "",
+      "simplified": "尝",
+      "traditional": "嘗、嚐",
+      "variant": ""
+    },
+    {
+      "character": "尸",
+      "decision": "通过",
+      "note": "",
+      "simplified": "尸",
+      "traditional": "屍、尸",
+      "variant": ""
+    },
+    {
+      "character": "尽",
+      "decision": "通过",
+      "note": "",
+      "simplified": "尽",
+      "traditional": "盡、儘",
+      "variant": ""
+    },
+    {
+      "character": "岩",
+      "decision": "通过",
+      "note": "",
+      "simplified": "岩",
+      "traditional": "岩",
+      "variant": "巖"
+    },
+    {
+      "character": "布",
+      "decision": "通过",
+      "note": "",
+      "simplified": "布",
+      "traditional": "布、佈",
+      "variant": ""
+    },
+    {
+      "character": "帘",
+      "decision": "通过",
+      "note": "",
+      "simplified": "帘",
+      "traditional": "簾",
+      "variant": ""
+    },
+    {
+      "character": "庐",
+      "decision": "通过",
+      "note": "",
+      "simplified": "庐",
+      "traditional": "廬",
+      "variant": "𪪏"
+    },
+    {
+      "character": "开",
+      "decision": "通过",
+      "note": "",
+      "simplified": "开",
+      "traditional": "開",
+      "variant": "𫔭"
+    },
+    {
+      "character": "征",
+      "decision": "通过",
+      "note": "",
+      "simplified": "征",
+      "traditional": "徵、征",
+      "variant": ""
+    },
+    {
+      "character": "恤",
+      "decision": "通过",
+      "note": "",
+      "simplified": "恤",
+      "traditional": "恤",
+      "variant": "卹"
+    },
+    {
+      "character": "愈",
+      "decision": "通过",
+      "note": "",
+      "simplified": "愈",
+      "traditional": "愈、癒",
+      "variant": ""
+    },
+    {
+      "character": "愿",
+      "decision": "打回",
+      "note": "愿buyao",
+      "simplified": "愿",
+      "traditional": "願",
+      "variant": "𫖸"
+    },
+    {
+      "character": "战",
+      "decision": "通过",
+      "note": "",
+      "simplified": "战",
+      "traditional": "戰",
+      "variant": "𢧐"
+    },
+    {
+      "character": "扇",
+      "decision": "通过",
+      "note": "",
+      "simplified": "扇",
+      "traditional": "扇、搧",
+      "variant": ""
+    },
+    {
+      "character": "扎",
+      "decision": "通过",
+      "note": "",
+      "simplified": "扎",
+      "traditional": "扎、紮",
+      "variant": ""
+    },
+    {
+      "character": "托",
+      "decision": "通过",
+      "note": "",
+      "simplified": "托",
+      "traditional": "托、託",
+      "variant": ""
+    },
+    {
+      "character": "扣",
+      "decision": "通过",
+      "note": "",
+      "simplified": "扣",
+      "traditional": "扣、釦",
+      "variant": ""
+    },
+    {
+      "character": "挨",
+      "decision": "通过",
+      "note": "",
+      "simplified": "挨",
+      "traditional": "挨、捱",
+      "variant": ""
+    },
+    {
+      "character": "折",
+      "decision": "通过",
+      "note": "",
+      "simplified": "折",
+      "traditional": "折、摺",
+      "variant": ""
+    },
+    {
+      "character": "斗",
+      "decision": "通过",
+      "note": "",
+      "simplified": "斗",
+      "traditional": "鬥、斗",
+      "variant": ""
+    },
+    {
+      "character": "斤",
+      "decision": "通过",
+      "note": "",
+      "simplified": "斤",
+      "traditional": "斤",
+      "variant": "觔"
+    },
+    {
+      "character": "斫",
+      "decision": "通过",
+      "note": "",
+      "simplified": "斫",
+      "traditional": "斫",
+      "variant": "斲"
+    },
+    {
+      "character": "于",
+      "decision": "通过",
+      "note": "",
+      "simplified": "于",
+      "traditional": "於、于",
+      "variant": ""
+    },
+    {
+      "character": "昆",
+      "decision": "通过",
+      "note": "",
+      "simplified": "昆",
+      "traditional": "昆、崑",
+      "variant": ""
+    },
+    {
+      "character": "暗",
+      "decision": "通过",
+      "note": "",
+      "simplified": "暗",
+      "traditional": "暗",
+      "variant": "闇"
+    },
+    {
+      "character": "曲",
+      "decision": "通过",
+      "note": "",
+      "simplified": "曲",
+      "traditional": "曲、麴",
+      "variant": ""
+    },
+    {
+      "character": "札",
+      "decision": "通过",
+      "note": "",
+      "simplified": "札",
+      "traditional": "札",
+      "variant": "劄"
+    },
+    {
+      "character": "术",
+      "decision": "通过",
+      "note": "",
+      "simplified": "术",
+      "traditional": "術",
+      "variant": "朮"
+    },
+    {
+      "character": "朱",
+      "decision": "通过",
+      "note": "",
+      "simplified": "朱",
+      "traditional": "朱、硃",
+      "variant": ""
+    },
+    {
+      "character": "朴",
+      "decision": "通过",
+      "note": "",
+      "simplified": "朴",
+      "traditional": "樸",
+      "variant": ""
+    },
+    {
+      "character": "杆",
+      "decision": "通过",
+      "note": "",
+      "simplified": "杆",
+      "traditional": "杆、桿",
+      "variant": ""
+    },
+    {
+      "character": "杯",
+      "decision": "通过",
+      "note": "",
+      "simplified": "杯",
+      "traditional": "杯、盃",
+      "variant": ""
+    },
+    {
+      "character": "杰",
+      "decision": "通过",
+      "note": "",
+      "simplified": "杰",
+      "traditional": "傑",
+      "variant": ""
+    },
+    {
+      "character": "松",
+      "decision": "通过",
+      "note": "",
+      "simplified": "松",
+      "traditional": "松、鬆",
+      "variant": ""
+    },
+    {
+      "character": "板",
+      "decision": "通过",
+      "note": "",
+      "simplified": "板",
+      "traditional": "板、闆",
+      "variant": ""
+    },
+    {
+      "character": "极",
+      "decision": "通过",
+      "note": "",
+      "simplified": "极",
+      "traditional": "極",
+      "variant": ""
+    },
+    {
+      "character": "果",
+      "decision": "通过",
+      "note": "",
+      "simplified": "果",
+      "traditional": "果",
+      "variant": "菓"
+    },
+    {
+      "character": "枪",
+      "decision": "打回",
+      "note": "鎗yiti",
+      "simplified": "枪",
+      "traditional": "槍",
+      "variant": "𬬰、鎗"
+    },
+    {
+      "character": "柜",
+      "decision": "通过",
+      "note": "",
+      "simplified": "柜",
+      "traditional": "櫃",
+      "variant": ""
+    },
+    {
+      "character": "汇",
+      "decision": "打回",
+      "note": "滙yiti",
+      "simplified": "汇",
+      "traditional": "匯、彙",
+      "variant": "滙"
+    },
+    {
+      "character": "泛",
+      "decision": "通过",
+      "note": "",
+      "simplified": "泛",
+      "traditional": "泛、氾",
+      "variant": "汎"
+    },
+    {
+      "character": "注",
+      "decision": "通过",
+      "note": "",
+      "simplified": "注",
+      "traditional": "注、註",
+      "variant": ""
+    },
+    {
+      "character": "涌",
+      "decision": "通过",
+      "note": "",
+      "simplified": "涌",
+      "traditional": "湧",
+      "variant": ""
+    },
+    {
+      "character": "游",
+      "decision": "通过",
+      "note": "",
+      "simplified": "游",
+      "traditional": "遊、游",
+      "variant": ""
+    },
+    {
+      "character": "溪",
+      "decision": "通过",
+      "note": "",
+      "simplified": "溪",
+      "traditional": "溪",
+      "variant": "谿"
+    },
+    {
+      "character": "澄",
+      "decision": "通过",
+      "note": "",
+      "simplified": "澄",
+      "traditional": "澄",
+      "variant": "澂"
+    },
+    {
+      "character": "炼",
+      "decision": "打回",
+      "note": "鍊yiti",
+      "simplified": "炼",
+      "traditional": "煉",
+      "variant": "鍊"
+    },
+    {
+      "character": "烟",
+      "decision": "通过",
+      "note": "",
+      "simplified": "烟",
+      "traditional": "煙、菸",
+      "variant": ""
+    },
+    {
+      "character": "焰",
+      "decision": "通过",
+      "note": "",
+      "simplified": "焰",
+      "traditional": "焰",
+      "variant": "燄"
+    },
+    {
+      "character": "画",
+      "decision": "通过",
+      "note": "",
+      "simplified": "画",
+      "traditional": "畫",
+      "variant": ""
+    },
+    {
+      "character": "矩",
+      "decision": "打回",
+      "note": "榘yiti",
+      "simplified": "矩",
+      "traditional": "矩",
+      "variant": "榘"
+    },
+    {
+      "character": "确",
+      "decision": "打回",
+      "note": "确buyao",
+      "simplified": "确",
+      "traditional": "確",
+      "variant": ""
+    },
+    {
+      "character": "私",
+      "decision": "打回",
+      "note": "俬yiti",
+      "simplified": "私",
+      "traditional": "私",
+      "variant": "俬"
+    },
+    {
+      "character": "秋",
+      "decision": "通过",
+      "note": "",
+      "simplified": "秋",
+      "traditional": "秋、鞦",
+      "variant": ""
+    },
+    {
+      "character": "种",
+      "decision": "通过",
+      "note": "",
+      "simplified": "种",
+      "traditional": "種、种",
+      "variant": ""
+    },
+    {
+      "character": "筑",
+      "decision": "通过",
+      "note": "",
+      "simplified": "筑",
+      "traditional": "築、筑",
+      "variant": ""
+    },
+    {
+      "character": "系",
+      "decision": "通过",
+      "note": "",
+      "simplified": "系",
+      "traditional": "系、係、繫",
+      "variant": ""
+    },
+    {
+      "character": "胄",
+      "decision": "通过",
+      "note": "",
+      "simplified": "胄",
+      "traditional": "胄",
+      "variant": "冑"
+    },
+    {
+      "character": "胜",
+      "decision": "打回",
+      "note": "胜buyao",
+      "simplified": "胜",
+      "traditional": "勝",
+      "variant": ""
+    },
+    {
+      "character": "胡",
+      "decision": "通过",
+      "note": "",
+      "simplified": "胡",
+      "traditional": "胡、鬍、衚",
+      "variant": ""
+    },
+    {
+      "character": "脏",
+      "decision": "通过",
+      "note": "",
+      "simplified": "脏",
+      "traditional": "髒、臟",
+      "variant": ""
+    },
+    {
+      "character": "腭",
+      "decision": "通过",
+      "note": "",
+      "simplified": "腭",
+      "traditional": "顎",
+      "variant": ""
+    },
+    {
+      "character": "腼",
+      "decision": "通过",
+      "note": "",
+      "simplified": "腼",
+      "traditional": "靦",
+      "variant": "䩄"
+    },
+    {
+      "character": "药",
+      "decision": "通过",
+      "note": "",
+      "simplified": "药",
+      "traditional": "藥",
+      "variant": "葯"
+    },
+    {
+      "character": "谷",
+      "decision": "通过",
+      "note": "",
+      "simplified": "谷",
+      "traditional": "谷、穀",
+      "variant": ""
+    },
+    {
+      "character": "豆",
+      "decision": "打回",
+      "note": "荳yiti",
+      "simplified": "豆",
+      "traditional": "豆",
+      "variant": "荳"
+    },
+    {
+      "character": "象",
+      "decision": "通过",
+      "note": "",
+      "simplified": "象",
+      "traditional": "象、像",
+      "variant": ""
+    },
+    {
+      "character": "赞",
+      "decision": "通过",
+      "note": "",
+      "simplified": "赞",
+      "traditional": "贊、讚",
+      "variant": ""
+    },
+    {
+      "character": "适",
+      "decision": "打回",
+      "note": "适buyao",
+      "simplified": "适",
+      "traditional": "適",
+      "variant": ""
+    },
+    {
+      "character": "郁",
+      "decision": "打回",
+      "note": "郁buyao",
+      "simplified": "郁",
+      "traditional": "鬱",
+      "variant": ""
+    },
+    {
+      "character": "酸",
+      "decision": "通过",
+      "note": "",
+      "simplified": "酸",
+      "traditional": "酸、痠",
+      "variant": ""
+    },
+    {
+      "character": "里",
+      "decision": "通过",
+      "note": "",
+      "simplified": "里",
+      "traditional": "裡、里",
+      "variant": "裏"
+    },
+    {
+      "character": "鉴",
+      "decision": "打回",
+      "note": "鑑yiti",
+      "simplified": "鉴",
+      "traditional": "鑒",
+      "variant": "鑑"
+    },
+    {
+      "character": "铲",
+      "decision": "通过",
+      "note": "",
+      "simplified": "铲",
+      "traditional": "鏟",
+      "variant": "剷"
+    },
+    {
+      "character": "链",
+      "decision": "通过",
+      "note": "",
+      "simplified": "链",
+      "traditional": "鏈、鍊",
+      "variant": ""
+    },
+    {
+      "character": "镰",
+      "decision": "通过",
+      "note": "",
+      "simplified": "镰",
+      "traditional": "鐮",
+      "variant": "鎌"
+    },
+    {
+      "character": "闲",
+      "decision": "打回",
+      "note": "閑也是yiti",
+      "simplified": "闲",
+      "traditional": "閒",
+      "variant": "𫔮、閑"
+    },
+    {
+      "character": "雕",
+      "decision": "打回",
+      "note": "鵰yiti",
+      "simplified": "雕",
+      "traditional": "雕",
+      "variant": "𫛲、鵰"
+    },
+    {
+      "character": "雠",
+      "decision": "通过",
+      "note": "",
+      "simplified": "雠",
+      "traditional": "讎",
+      "variant": ""
+    },
+    {
+      "character": "面",
+      "decision": "通过",
+      "note": "",
+      "simplified": "面",
+      "traditional": "面、麵",
+      "variant": ""
+    },
+    {
+      "character": "须",
+      "decision": "通过",
+      "note": "",
+      "simplified": "须",
+      "traditional": "須、鬚",
+      "variant": ""
+    },
+    {
+      "character": "饥",
+      "decision": "通过",
+      "note": "",
+      "simplified": "饥",
+      "traditional": "飢、饑",
+      "variant": ""
+    },
+    {
+      "character": "馀",
+      "decision": "通过",
+      "note": "",
+      "simplified": "馀",
+      "traditional": "餘",
+      "variant": ""
+    },
+    {
+      "character": "䜣",
+      "decision": "通过",
+      "note": "",
+      "simplified": "䜣",
+      "traditional": "訢",
+      "variant": ""
+    },
+    {
+      "character": "拏",
+      "decision": "打回",
+      "note": "拏yiti",
+      "simplified": "拿",
+      "traditional": "拿",
+      "variant": "拏"
+    },
+    {
+      "character": "揹",
+      "decision": "通过",
+      "note": "",
+      "simplified": "背",
+      "traditional": "背、揹",
+      "variant": ""
+    },
+    {
+      "character": "斲",
+      "decision": "打回",
+      "note": "斲yiti",
+      "simplified": "斫",
+      "traditional": "斫",
+      "variant": "斲"
+    },
+    {
+      "character": "睾",
+      "decision": "通过",
+      "note": "",
+      "simplified": "睾",
+      "traditional": "睪",
+      "variant": "𠬤"
+    },
+    {
+      "character": "出",
+      "decision": "打回",
+      "note": "齣yiti",
+      "simplified": "出",
+      "traditional": "出",
+      "variant": "齣"
+    },
+    {
+      "character": "广",
+      "decision": "打回",
+      "note": "广不要",
+      "simplified": "广",
+      "traditional": "廣",
+      "variant": ""
+    },
+    {
+      "character": "着",
+      "decision": "通过",
+      "note": "",
+      "simplified": "着",
+      "traditional": "著",
+      "variant": ""
+    },
+    {
+      "character": "桠",
+      "decision": "通过",
+      "note": "",
+      "simplified": "桠",
+      "traditional": "椏",
+      "variant": ""
+    },
+    {
+      "character": "荳",
+      "decision": "打回",
+      "note": "荳yiti",
+      "simplified": "豆",
+      "traditional": "豆",
+      "variant": "荳"
+    },
+    {
+      "character": "刮",
+      "decision": "通过",
+      "note": "",
+      "simplified": "刮",
+      "traditional": "刮、颳",
+      "variant": ""
+    },
+    {
+      "character": "摺",
+      "decision": "通过",
+      "note": "",
+      "simplified": "折",
+      "traditional": "折、摺",
+      "variant": ""
+    },
+    {
+      "character": "腊",
+      "decision": "打回",
+      "note": "腊buyao",
+      "simplified": "腊",
+      "traditional": "臘",
+      "variant": ""
+    },
+    {
+      "character": "径",
+      "decision": "打回",
+      "note": "逕yiti",
+      "simplified": "径",
+      "traditional": "徑",
+      "variant": "逕"
+    },
+    {
+      "character": "席",
+      "decision": "打回",
+      "note": "蓆yiti",
+      "simplified": "席",
+      "traditional": "席",
+      "variant": "蓆"
+    },
+    {
+      "character": "万",
+      "decision": "打回",
+      "note": "万不要",
+      "simplified": "万",
+      "traditional": "萬",
+      "variant": ""
+    },
+    {
+      "character": "呆",
+      "decision": "打回",
+      "note": "呆就是呆",
+      "simplified": "呆",
+      "traditional": "呆",
+      "variant": ""
+    },
+    {
+      "character": "蜡",
+      "decision": "打回",
+      "note": "蜡buyao",
+      "simplified": "蜡",
+      "traditional": "蠟",
+      "variant": ""
+    },
+    {
+      "character": "玩",
+      "decision": "打回",
+      "note": "翫yiti",
+      "simplified": "玩",
+      "traditional": "玩",
+      "variant": "翫"
+    }
+  ]
+}

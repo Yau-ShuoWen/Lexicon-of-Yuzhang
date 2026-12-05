@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>简繁异体审核</title>
+<script>
+if (decodeURIComponent(location.pathname).endsWith('/简繁审核模板.html'))
+  location.replace('简繁审核.html')
+</script>
+<style>
+  :root { color-scheme: light; font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; color: #202a23; background: #f5f7f5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-size: 16px; }
+  button, input, textarea, select { font: inherit; }
+  button { cursor: pointer; }
+  header { background: white; border-bottom: 1px solid #d9e2da; padding: 22px max(20px, calc((100vw - 1320px)/2)); }
+  h1 { margin: 0 0 8px; font-size: 26px; font-weight: 650; }
+  header p { margin: 0; color: #526257; }
+  main { max-width: 1360px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: minmax(260px, 370px) minmax(0, 1fr); gap: 20px; }
+  .panel { background: white; border: 1px solid #d9e2da; border-radius: 9px; }
+  .sidebar { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; min-height: 560px; }
+  .sidebar-top { padding: 16px; border-bottom: 1px solid #e1e7e1; }
+  .counts { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; color: #526257; }
+  .counts strong { color: #234e31; }
+  input[type="search"], select, .fields input, textarea { width: 100%; border: 1px solid #bfcdc1; border-radius: 5px; padding: 10px 11px; background: white; color: inherit; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #478358; outline-offset: 1px; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .list { overflow: auto; flex: 1; }
+  .list button { display: grid; grid-template-columns: 45px 1fr auto; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #edf0ed; background: white; padding: 11px 14px; }
+  .list button:hover, .list button[aria-current="true"] { background: #eaf3eb; }
+  .list .character { font-size: 25px; }
+  .list .pair { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #4b5a4e; }
+  .badge { font-size: 14px; color: #596a5c; }
+  .badge.approved { color: #236139; } .badge.rejected { color: #b04431; }
+  .detail { padding: 24px; min-height: 560px; }
+  .topline { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+  .glyph { font-size: 64px; line-height: 1.1; }
+  .muted { color: #667369; }
+  .evidence { margin: 20px 0; padding: 14px 16px; background: #f3f6f3; border: 1px solid #e0e8e0; border-radius: 6px; line-height: 1.8; }
+  .evidence div { overflow-wrap: anywhere; }
+  .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  label { display: block; font-weight: 600; }
+  label input, label textarea { margin-top: 6px; font-weight: 400; }
+  .hint { display: block; font-size: 14px; color: #69766d; font-weight: 400; margin-top: 5px; }
+  .note { margin-top: 18px; }
+  textarea { min-height: 112px; resize: vertical; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .actions button, .export button, .nav button { border: 1px solid #b9cbbb; border-radius: 5px; background: white; padding: 9px 15px; color: #274c2f; }
+  .actions button:hover, .export button:hover, .nav button:hover { background: #edf4ee; }
+  .actions .approve { background: #287344; border-color: #287344; color: white; }
+  .actions .reject { border-color: #c88375; color: #a53525; }
+  .actions button[aria-pressed="true"] { box-shadow: 0 0 0 3px #a8cdb0; }
+  .actions .reject[aria-pressed="true"] { box-shadow: 0 0 0 3px #e3b6ad; }
+  .nav { display: flex; gap: 8px; justify-content: space-between; margin-top: 24px; border-top: 1px solid #e3e8e3; padding-top: 18px; }
+  .export { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .export input { display: none; }
+  #message { min-height: 1.5em; margin-top: 10px; color: #376e45; }
+  @media (max-width: 800px) { main { display: block; padding: 12px; } .sidebar { position: static; max-height: 330px; min-height: 0; margin-bottom: 12px; } .detail { padding: 18px; } .fields { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>简繁异体审核</h1><p>核对简体、繁体、异体三项；通过或打回后，导出意见给我。</p></header>
+<main>
+  <aside class="panel sidebar">
+    <div class="sidebar-top">
+      <div class="counts" id="counts"></div>
+      <input id="search" type="search" placeholder="查找汉字或意见" aria-label="查找汉字或意见">
+      <div class="filters"><select id="statusFilter" aria-label="审核状态"><option value="all">全部状态</option><option value="pending">待审核</option><option value="linked">关联待抽查</option><option value="approved">已通过</option><option value="rejected">已打回</option></select><select id="categoryFilter" aria-label="粗筛类别"><option value="all">全部类别</option></select></div>
+      <div class="export"><button id="exportJson">导出审核记录</button><button id="exportMarkdown">导出意见汇总</button><button id="importButton">导入审核记录</button><input id="importFile" type="file" accept="application/json,.json"></div>
+      <div id="message" role="status"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+  <section class="panel detail" id="detail"></section>
+</main>
+<script>
+const DATA = /* REVIEW_DATA */ []
+const SOURCE = /* REVIEW_SOURCE */ "简繁非一一对应初筛.tsv"
+const STORAGE_KEY = 'yuzong-sc-tc-variant-review-v1'
+const byId = new Map(DATA.map(row => [row['原字'], row]))
+let edits = {}
+try { edits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') } catch { edits = {} }
+let current = DATA[0]?.['原字'] || ''
+let visible = []
+const $ = id => document.getElementById(id)
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))
+const statusOf = id => edits[id]?.decision || (/轮通过$/.test(byId.get(id)?.['审查状态'] || '') ? 'approved' : byId.get(id)?.['审查状态']?.startsWith('关联已处理') ? 'linked' : 'pending')
+const fieldsOf = id => {
+  const row = byId.get(id), edit = edits[id] || {}
+  return {sc: edit.sc ?? row['简体'], tc: edit.tc ?? row['繁体'], variant: edit.variant ?? row['异体'], note: edit.note ?? ''}
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(edits)) }
+  catch { $('message').textContent = '此浏览器无法自动保存，请导出审核记录备份。' }
+  renderCounts(); renderList()
+}
+function updateField(key, value) {
+  edits[current] = {...edits[current], [key]: value}
+  save()
+}
+function setDecision(decision) {
+  edits[current] = {...edits[current], decision, ...readFields()}
+  save(); renderDetail()
+}
+function readFields() { return {sc: $('fieldSc').value.trim(), tc: $('fieldTc').value.trim(), variant: $('fieldVariant').value.trim(), note: $('fieldNote').value.trim()} }
+function renderCounts() {
+  const approved = DATA.filter(row => statusOf(row['原字']) === 'approved').length
+  const rejected = DATA.filter(row => statusOf(row['原字']) === 'rejected').length
+  const linked = DATA.filter(row => statusOf(row['原字']) === 'linked').length
+  $('counts').innerHTML = `<span>共 <strong>${DATA.length}</strong></span><span>通过 <strong>${approved}</strong></span><span>打回 <strong>${rejected}</strong></span><span>关联待抽查 <strong>${linked}</strong></span><span>待审 <strong>${DATA.length-approved-rejected-linked}</strong></span>`
+}
+function renderList() {
+  const term = $('search').value.trim()
+  const status = $('statusFilter').value, category = $('categoryFilter').value
+  visible = DATA.filter(row => (status === 'all' || statusOf(row['原字']) === status)
+    && (category === 'all' || row['粗筛'] === category)
+    && (!term || [row['原字'], row['简体'], row['繁体'], row['异体'], row['反向额外简体'], edits[row['原字']]?.note || ''].some(value => String(value || '').includes(term))))
+  $('list').innerHTML = visible.map(row => {
+    const id = row['原字'], review = fieldsOf(id), status = statusOf(id)
+    const label = status === 'approved' ? '通过' : status === 'rejected' ? '打回' : status === 'linked' ? '关联待抽查' : '待审'
+    return `<button data-id="${escapeHtml(id)}" aria-current="${id === current}"><span class="character">${escapeHtml(id)}</span><span class="pair">${escapeHtml(review.sc)} / ${escapeHtml(review.tc)} / ${escapeHtml(review.variant)}</span><span class="badge ${status}">${label}</span></button>`
+  }).join('') || '<p class="muted" style="padding:16px">没有符合条件的汉字。</p>'
+}
+function renderDetail() {
+  const row = byId.get(current)
+  if (!row) { $('detail').innerHTML = ''; return }
+  const review = fieldsOf(current), status = statusOf(current)
+  $('detail').innerHTML = `<div class="topline"><div><div class="glyph">${escapeHtml(current)}</div><div class="muted">${escapeHtml(row['粗筛'])} · ${escapeHtml(row['触发原因'])}</div></div><div class="muted">${DATA.indexOf(row)+1} / ${DATA.length}</div></div>
+    <div class="evidence"><div>原始简体候选：${escapeHtml(row['原始简体候选']) || '—'}</div><div>原始繁体候选：${escapeHtml(row['原始繁体候选']) || '—'}</div><div>反向额外简体：${escapeHtml(row['反向额外简体']) || '—'}</div><div>审查状态：${escapeHtml(row['审查状态'])}</div>${row['第一轮意见'] ? `<div>第一轮意见：${escapeHtml(row['第一轮意见'])}</div>` : ''}${row['第二轮意见'] ? `<div>第二轮意见：${escapeHtml(row['第二轮意见'])}</div>` : ''}${row['关联依据'] ? `<div>关联依据：${escapeHtml(row['关联依据'])}</div>` : ''}</div>
+    <div class="fields"><label>简体<input id="fieldSc" value="${escapeHtml(review.sc)}"><span class="hint">多个字用「、」分开</span></label><label>繁体<input id="fieldTc" value="${escapeHtml(review.tc)}"><span class="hint">多个字用「、」分开</span></label><label>异体<input id="fieldVariant" value="${escapeHtml(review.variant)}"><span class="hint">不确定可留空，并写意见</span></label></div>
+    <label class="note">意见<textarea id="fieldNote" placeholder="写明应调整的字形或原因">${escapeHtml(review.note)}</textarea></label>
+    <div class="actions"><button class="approve" id="approve" aria-pressed="${status === 'approved'}">通过</button><button class="reject" id="reject" aria-pressed="${status === 'rejected'}">打回</button><button id="reset">改回待审</button></div>
+    <div class="nav"><button id="previous">上一条</button><button id="next">下一条</button></div>`
+  for (const [id, key] of [['fieldSc','sc'],['fieldTc','tc'],['fieldVariant','variant'],['fieldNote','note']])
+    $(id).addEventListener('input', event => updateField(key, event.target.value))
+  $('approve').onclick = () => setDecision('approved')
+  $('reject').onclick = () => setDecision('rejected')
+  $('reset').onclick = () => setDecision('pending')
+  $('previous').onclick = () => move(-1)
+  $('next').onclick = () => move(1)
+}
+function move(step) {
+  const order = visible.length ? visible : DATA
+  const index = order.findIndex(row => row['原字'] === current)
+  const target = order[index + step]
+  if (target) { current = target['原字']; renderList(); renderDetail(); $('detail').scrollIntoView({block:'start', behavior:'smooth'}) }
+}
+function download(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], {type}))
+  const link = document.createElement('a'); link.href = url; link.download = name; link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  $('message').textContent = `已导出 ${name}`
+}
+function exportRecords() {
+  const reviewed = DATA.map(row => ({character: row['原字'], decision: statusOf(row['原字']),
+    ...fieldsOf(row['原字']), original: {sc: row['简体'], tc: row['繁体'], variant: row['异体']}}))
+  return {version: 1, source: SOURCE, exportedAt: new Date().toISOString(), records: reviewed}
+}
+const exportPrefix = SOURCE.includes('第二轮修订') ? '简繁异体第三轮' : SOURCE.includes('第一轮修订') ? '简繁异体第二轮' : '简繁异体'
+$('exportJson').onclick = () => download(`${exportPrefix}审核记录.json`, JSON.stringify(exportRecords(), null, 2), 'application/json;charset=utf-8')
+$('exportMarkdown').onclick = () => {
+  const records = exportRecords().records
+  const selected = records.filter(row => row.decision !== 'pending' || row.note || row.sc !== row.original.sc || row.tc !== row.original.tc || row.variant !== row.original.variant)
+  const lines = ['# 简繁异体审核意见', '', `总数 ${records.length}；通过 ${records.filter(x=>x.decision==='approved').length}；打回 ${records.filter(x=>x.decision==='rejected').length}；关联待抽查 ${records.filter(x=>x.decision==='linked').length}；待审 ${records.filter(x=>x.decision==='pending').length}`, '', '| 原字 | 结论 | 简体 | 繁体 | 异体 | 意见 |', '| --- | --- | --- | --- | --- | --- |',
+    ...selected.map(row => [row.character, row.decision === 'approved' ? '通过' : row.decision === 'rejected' ? '打回' : row.decision === 'linked' ? '关联待抽查' : '待审', row.sc, row.tc, row.variant, row.note].map(value => String(value || '').replaceAll('|','\\|').replaceAll('\n','<br>')).join(' | ')).map(line => `| ${line} |`)]
+  download(`${exportPrefix}审核意见.md`, lines.join('\n') + '\n', 'text/markdown;charset=utf-8')
+}
+$('importButton').onclick = () => $('importFile').click()
+$('importFile').onchange = async event => {
+  const file = event.target.files?.[0]; if (!file) return
+  try {
+    const payload = JSON.parse(await file.text())
+    if (payload.version !== 1 || !Array.isArray(payload.records)) throw Error('文件格式不正确')
+    const next = {...edits}
+    for (const row of payload.records) {
+      if (!byId.has(row.character) || !['pending','approved','rejected','linked'].includes(row.decision)) continue
+      next[row.character] = {sc: String(row.sc ?? ''), tc: String(row.tc ?? ''), variant: String(row.variant ?? ''), note: String(row.note ?? ''), decision: row.decision}
+    }
+    edits = next; save(); renderDetail(); $('message').textContent = `已导入 ${file.name}`
+  } catch (error) { $('message').textContent = `导入失败：${error.message}` }
+  event.target.value = ''
+}
+$('list').onclick = event => { const button = event.target.closest('button[data-id]'); if (button) { current = button.dataset.id; renderList(); renderDetail() } }
+for (const id of ['search','statusFilter','categoryFilter']) $(id).addEventListener(id === 'search' ? 'input' : 'change', renderList)
+for (const category of [...new Set(DATA.map(row => row['粗筛']))].sort()) $('categoryFilter').add(new Option(category, category))
+renderCounts(); renderList(); renderDetail()
+</script>
+</body>
+</html>

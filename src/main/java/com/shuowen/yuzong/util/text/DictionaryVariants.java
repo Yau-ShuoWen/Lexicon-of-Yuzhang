@@ -27,7 +27,8 @@ public final class DictionaryVariants
         query.codePoints().forEach(cp -> {
             String character = new String(Character.toChars(cp));
             Entry entry = ENTRIES.get(character);
-            result.append(entry == null ? character : entry.traditional());
+            String target = entry == null ? ReviewedCharacterForms.normalizedVariant(character) : entry.traditional();
+            result.append(target == null ? character : target);
         });
         return result.toString();
     }

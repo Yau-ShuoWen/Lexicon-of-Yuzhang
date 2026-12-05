@@ -14,6 +14,7 @@ import com.shuowen.yuzong.util.ext.list.ListTool;
 import com.shuowen.yuzong.util.err.APIException;
 import com.shuowen.yuzong.util.text.ScTcText;
 import com.shuowen.yuzong.util.text.DictionaryVariants;
+import com.shuowen.yuzong.util.text.ReviewedCharacterForms;
 import com.shuowen.yuzong.util.text.UChar;
 import com.shuowen.yuzong.util.text.UString;
 import com.shuowen.yuzong.util.tuple.APIResponse;
@@ -46,7 +47,7 @@ public class SearchController
     {
         if (query.contentEquals("random")) return APIResponse.success(List.of(randomSearch.draw(l, d)));
 
-        query = UString.of(DictionaryVariants.normalizeQuery(query.toString()));
+        query = UString.of(normalizeSearchQuery(query.toString()));
 
         var hanzi = h.getHanziSearchInfo(query, l, d);
         var ciyu = c.getCiyuSearchInfo(query, l, d);
@@ -73,7 +74,7 @@ public class SearchController
         try
         {
             return APIResponse.success(h.getHanziDetailInfo(
-                    UChar.of(DictionaryVariants.normalizeQuery(query)), l, d, new PinyinConfig(l, d, syllableStyle, toneStyle)
+                    UChar.of(normalizeSearchQuery(query)), l, d, new PinyinConfig(l, d, syllableStyle, toneStyle)
             ));
         } catch (NoSuchElementException e)
         {
@@ -91,12 +92,31 @@ public class SearchController
         try
         {
             return APIResponse.success(c.getCiyuDetailInfo(
-                    UString.of(DictionaryVariants.normalizeQuery(query.toString())), l, d,
+                    UString.of(normalizeSearchQuery(query.toString())), l, d,
                     new PinyinConfig(l, d, syllableStyle, toneStyle)
             ));
         } catch (NoSuchElementException e)
         {
             throw new APIException(HTTPCode.NotFound, ScTcText.get("沒有查到詞語", l).toString());
         }
+    }
+
+    private static String normalizeSearchQuery(String query)
+    {
+        String internal = DictionaryVariants.normalizeQuery(query);
+        query.codePoints().forEach(cp -> {
+            String character = new String(Character.toChars(cp));
+            var reviewed = ReviewedCharacterForms.find(character);
+            if (reviewed != null)
+                System.out.printf("[简繁异体/搜索] 输入字=%s 审核依据=%s 简体=%s 繁体=%s 异体=%s%n",
+                        character, reviewed.source(), reviewed.forms().simplified(),
+                        reviewed.forms().traditional(), reviewed.forms().variants());
+            else if (DictionaryVariants.entry(character) != null)
+                System.out.printf("[简繁异体/搜索] 输入字=%s 试点异体主字=%s%n",
+                        character, DictionaryVariants.entry(character).traditional());
+        });
+        if (!internal.equals(query))
+            System.out.printf("[简繁异体/搜索] 输入=%s 内部查询=%s%n", query, internal);
+        return internal;
     }
 }
