@@ -2,6 +2,7 @@ package com.shuowen.yuzong.dict.hanzi.mapper;
 
 import com.shuowen.yuzong.dict.hanzi.model.HanziEntity;
 import com.shuowen.yuzong.dict.hanzi.model.HanziSimilar;
+import com.shuowen.yuzong.dict.hanzi.domain.HanziEditorQuery;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -19,7 +20,9 @@ public interface HanziMapper
     List<HanziEntity> getRandomCandidates(String dialect);
     List<HanziEntity> listForEditor(@Param("dialect") String dialect, @Param("afterId") Integer afterId,
                                    @Param("characters") List<String> characters, @Param("syllable") String syllable,
-                                   @Param("tone") Integer tone, @Param("limit") int limit);
+                                   @Param("tone") Integer tone, @Param("mandarinFilters") List<HanziEditorQuery> mandarinFilters,
+                                   @Param("limit") int limit);
+    List<String> listMandarinOptionsForEditor();
     List<HanziEntity> findForReferenceCheck(String dialect);
     HanziEntity findHanziByCharId(Integer id, String dialect);
     HanziEntity findByUniqueKey(@Param ("ch") HanziEntity ch, @Param ("dialect") String dialect);

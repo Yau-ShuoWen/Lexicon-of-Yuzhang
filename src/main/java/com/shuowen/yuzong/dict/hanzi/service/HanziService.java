@@ -90,11 +90,19 @@ public class HanziService
 
     // 编辑界面 ---------------------------------------------------------------------------------------------------------
 
-    public List<HanziEditorRow> listForEditor(Dialect dialect, int afterId, String query)
+    public List<String> mandarinOptionsForEditor()
+    {
+        return hz.listMandarinOptionsForEditor();
+    }
+
+    public List<HanziEditorRow> listForEditor(Dialect dialect, int afterId, String query, List<String> mandarinValues)
     {
         var condition = HanziEditorQuery.parse(query);
+        var mandarinFilters = mandarinValues == null ? List.<HanziEditorQuery>of() : mandarinValues.stream()
+                .filter(value -> value != null && !value.isBlank())
+                .distinct().map(value -> HanziEditorQuery.parse("py " + value)).toList();
         var entities = hz.listForEditor(dialect.toString(), afterId,
-                condition.characters(), condition.syllable(), condition.tone(), 50);
+                condition.characters(), condition.syllable(), condition.tone(), mandarinFilters, 50);
         var characters = new HashSet<String>();
         for (var entity : entities)
         {

@@ -50,9 +50,16 @@ public class EditHanziController
 
     @GetMapping ("/list/{d}")
     public APIResponse<List<HanziEditorRow>> list(@PathVariable Dialect d,
-            @RequestParam(defaultValue = "0") int afterId, @RequestParam(defaultValue = "") String query)
+            @RequestParam(defaultValue = "0") int afterId, @RequestParam(defaultValue = "") String query,
+            @RequestParam(required = false) List<String> mandarin)
     {
-        return APIResponse.success(hz.listForEditor(d, Math.max(0, afterId), query.trim()));
+        return APIResponse.success(hz.listForEditor(d, Math.max(0, afterId), query.trim(), mandarin));
+    }
+
+    @GetMapping ("/mandarin-options")
+    public APIResponse<List<String>> mandarinOptions()
+    {
+        return APIResponse.success(hz.mandarinOptionsForEditor());
     }
 
 
