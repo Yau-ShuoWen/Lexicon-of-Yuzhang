@@ -556,6 +556,7 @@ public class LACPinyin extends UniPinyin
             s = s.replace("ë", "e");
 
             s = PinyinCommon.e_ZCS(s);
+            s = s.replaceFirst("^([zcs])ï", "$1ı");
             s = PinyinCommon.e_Ng(s);
 
             // i u ü 问题

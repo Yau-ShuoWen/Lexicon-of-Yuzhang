@@ -154,7 +154,7 @@ public class TextPinyinIPA
                     return HanPinyin.of(pinyin.body).getRead().toString();
                 } catch (InvalidPinyinException e)
                 {
-                    return String.format(" 【无效汉语拼音：%b】 ", pinyin.body);
+                    return " — ";
                 }
             }
             case IPA ->

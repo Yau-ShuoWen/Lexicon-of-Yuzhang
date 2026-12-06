@@ -32,7 +32,7 @@ public class HanPinyin
     {
         try
         {
-            split = SplitedPinyin.of(syll, tone);
+            split = SplitedPinyin.of(syll, tone.handleIfExist(i -> i == 5 ? 0 : i));
             read = topMark();
         } catch (Exception e)
         {
