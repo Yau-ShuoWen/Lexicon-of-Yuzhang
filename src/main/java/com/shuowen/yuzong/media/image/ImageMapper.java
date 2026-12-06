@@ -25,6 +25,9 @@ public interface ImageMapper
     @Select("SELECT * FROM image WHERE object_name LIKE CONCAT('image/diary/', #{diaryId}, '/', #{publicId}, '.%') LIMIT 1")
     Image findDiaryByPublicId(@Param("diaryId") Integer diaryId, @Param("publicId") String publicId);
 
+    @Select("SELECT * FROM image WHERE object_name LIKE CONCAT('image/manual/', #{publicId}, '.%') AND status = 1 LIMIT 1")
+    Image findManualByPublicId(@Param("publicId") String publicId);
+
     @Select("SELECT * FROM image WHERE object_name LIKE CONCAT('image/diary/', #{diaryId}, '/%') AND status = 1")
     List<Image> listDiaryImages(Integer diaryId);
 
