@@ -120,12 +120,12 @@
         WHERE hanzi_id = #{id} ORDER BY sort_order IS NULL, sort_order, id
     </select>
     <insert id="insertChar" useGeneratedKeys="true" keyProperty="ch.id">
-        INSERT INTO NC.${dialect}_hanzi (sc, tc, pinyin, special, note, status, source)
-        VALUES (#{ch.sc}, #{ch.tc}, #{ch.pinyin}, #{ch.special}, #{ch.note}, #{ch.status}, 1)
+        INSERT INTO NC.${dialect}_hanzi (sc, tc, pinyin, special, note, mark, status, source)
+        VALUES (#{ch.sc}, #{ch.tc}, #{ch.pinyin}, #{ch.special}, #{ch.note}, #{ch.mark}, #{ch.status}, 1)
     </insert>
     <insert id="insertImportedLacChar" useGeneratedKeys="true" keyProperty="ch.id">
-        INSERT INTO NC.lac_hanzi (sc, tc, pinyin, special, note, status, source)
-        VALUES (#{ch.sc}, #{ch.tc}, #{ch.pinyin}, #{ch.special}, #{ch.note}, #{ch.status}, 2)
+        INSERT INTO NC.lac_hanzi (sc, tc, pinyin, special, note, mark, status, source)
+        VALUES (#{ch.sc}, #{ch.tc}, #{ch.pinyin}, #{ch.special}, #{ch.note}, #{ch.mark}, #{ch.status}, 2)
     </insert>
     <insert id="insertCharSimilar">
         INSERT INTO NC.${dialect}_hanzi_similar (hanzi_id, sc, tc, sort_order)
@@ -133,7 +133,7 @@
     </insert>
     <update id="updateCharById">
         UPDATE NC.${dialect}_hanzi SET sc=#{ch.sc}, tc=#{ch.tc}, pinyin=#{ch.pinyin}, special=#{ch.special},
-          note=#{ch.note}, status=#{ch.status},
+          note=#{ch.note}, mark=#{ch.mark},
           source=CASE WHEN source IN (2, 3) THEN 3 ELSE 1 END WHERE id=#{ch.id}
     </update>
     <update id="updateCharSimilarById">
