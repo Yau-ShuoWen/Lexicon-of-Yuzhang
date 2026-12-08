@@ -3,7 +3,7 @@ package com.shuowen.yuzong.reference.tsv;
 import com.shuowen.yuzong.util.text.ScTcCharacterConverter;
 import com.shuowen.yuzong.util.text.UChar;
 import com.shuowen.yuzong.util.text.DictionaryVariants;
-import com.shuowen.yuzong.util.text.ReviewedCharacterForms;
+import com.shuowen.yuzong.util.text.DictionaryCharacterForms;
 
 import java.util.List;
 
@@ -20,7 +20,7 @@ final class ReferenceCharacterForms
     static ScTcCharacterConverter.Forms lookup(String character)
     {
         String normalized = normalize(character);
-        var reviewed = ReviewedCharacterForms.find(normalized);
+        var reviewed = DictionaryCharacterForms.find(normalized);
         if (reviewed != null) return reviewed.forms();
         String simplified = DictionaryVariants.primarySimplified(normalized);
         if (simplified == null)

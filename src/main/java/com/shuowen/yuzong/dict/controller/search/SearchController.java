@@ -14,7 +14,7 @@ import com.shuowen.yuzong.util.ext.list.ListTool;
 import com.shuowen.yuzong.util.err.APIException;
 import com.shuowen.yuzong.util.text.ScTcText;
 import com.shuowen.yuzong.util.text.DictionaryVariants;
-import com.shuowen.yuzong.util.text.ReviewedCharacterForms;
+import com.shuowen.yuzong.util.text.DictionaryCharacterForms;
 import com.shuowen.yuzong.util.text.UChar;
 import com.shuowen.yuzong.util.text.UString;
 import com.shuowen.yuzong.util.tuple.APIResponse;
@@ -106,9 +106,9 @@ public class SearchController
         String internal = DictionaryVariants.normalizeQuery(query);
         query.codePoints().forEach(cp -> {
             String character = new String(Character.toChars(cp));
-            var reviewed = ReviewedCharacterForms.find(character);
+            var reviewed = DictionaryCharacterForms.find(character);
             if (reviewed != null)
-                System.out.printf("[简繁异体/搜索] 输入字=%s 审核依据=%s 简体=%s 繁体=%s 异体=%s%n",
+                System.out.printf("[简繁异体/搜索] 输入字=%s 规则依据=%s 简体=%s 繁体=%s 异体=%s%n",
                         character, reviewed.source(), reviewed.forms().simplified(),
                         reviewed.forms().traditional(), reviewed.forms().variants());
             else if (DictionaryVariants.entry(character) != null)
