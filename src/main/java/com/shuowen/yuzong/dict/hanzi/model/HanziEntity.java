@@ -16,6 +16,7 @@ public class HanziEntity
 
     private String similar;
     private String note;
+    private String mark;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

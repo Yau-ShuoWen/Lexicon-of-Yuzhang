@@ -29,7 +29,7 @@ public class HanziUpdate
     private Integer special;
     private List<Similar> similar;
     private List<Pair<NoteTag, ScTcText>> note;
-    private Integer status;
+    private String mark;
 
     @Data
     @NoArgsConstructor
@@ -76,7 +76,7 @@ public class HanziUpdate
                         i.getRight().map(str -> TextPinyinIPA.transferPinyin(str, dialect, true))
                 )
         );
-        status = entity.getStatus();
+        mark = entity.getMark();
     }
 
     public Pair<HanziEntity, List<HanziSimilar>> checkAndTransfer(Dialect dialect)
@@ -105,7 +105,7 @@ public class HanziUpdate
                 i.getLeft(),
                 i.getRight().map(str -> TextPinyinIPA.transferPinyin(str, dialect, false))
         )), "[]"));
-        entity.setStatus(status);
+        entity.setMark(mark);
 
         pinyin = normalized;
         return Pair.of(entity, ListTool.mapping(similar, i -> i.transfer(id)));
