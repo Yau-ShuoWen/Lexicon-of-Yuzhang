@@ -12,14 +12,14 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 
-/** 用户已通过的字组；有歧义的候选字形不强行归入某一组。 */
-public final class ReviewedCharacterForms
+/** 词典直接维护的字形分类覆盖；未列字形仍使用原始简繁字表。 */
+public final class DictionaryCharacterForms
 {
     public record Entry(String source, ScTcCharacterConverter.Forms forms) {}
 
     private static final Map<String, Entry> ENTRIES = load();
 
-    private ReviewedCharacterForms() {}
+    private DictionaryCharacterForms() {}
 
     public static Entry find(String character)
     {
@@ -37,9 +37,9 @@ public final class ReviewedCharacterForms
     private static Map<String, Entry> load()
     {
         Map<String, Entry> original = new LinkedHashMap<>();
-        try (var stream = ReviewedCharacterForms.class.getResourceAsStream("/text/sctc/reviewed-forms.tsv"))
+        try (var stream = DictionaryCharacterForms.class.getResourceAsStream("/text/sctc/dictionary-character-rules.tsv"))
         {
-            if (stream == null) throw new IllegalStateException("缺少已审核简繁异体字表");
+            if (stream == null) throw new IllegalStateException("缺少词典单字分类规则");
             try (var reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8)))
             {
                 for (String line : reader.lines().toList())
