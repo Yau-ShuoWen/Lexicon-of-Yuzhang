@@ -11,21 +11,21 @@ public final class Dict_NanchangFangyanCidian extends LACNormalDict
     public static final Dict_NanchangFangyanCidian INSTANCE = new Dict_NanchangFangyanCidian();
 
     static final YunSupport SUPPORT = YunSupport.of(
-            "a", "o", "e", "ọ", "ı",
-            "i", "ia", "ie",
-            "u", "ua", "uo", "ue",
-            "ü", "üe",
+            "a", "o", "ë", "ọ", "ı",
+            "i", "ia", "ië",
+            "u", "ua", "uo", "uë",
+            "ü", "üë",
 
             "ai", "oi", "ẹi",
-            "ei", "ui", "uai",
-            "au", "iu", "eu", "ẹu", "ieu",
+            "ëi", "ui", "uai",
+            "au", "iu", "ëu", "ẹu", "iëu",
 
             "an", "uan", "on", "uon", "üon",
-            "en", "ien", "ẹn", "in", "un", "ün",
+            "ën", "iën", "ẹn", "in", "un", "ün",
             "aŋ", "iaŋ", "uaŋ", "oŋ", "ioŋ", "uoŋ", "uŋ", "iuŋ",
 
             "at", "uat", "ot", "uot", "üot",
-            "et", "iet", "uet", "ẹt", "it", "ut", "üt",
+            "ët", "iët", "uët", "ẹt", "it", "ut", "üt",
             "ak", "iak", "uak", "ok", "iok", "uok", "uk", "iuk"
     );
 
@@ -56,7 +56,7 @@ public final class Dict_NanchangFangyanCidian extends LACNormalDict
                 default -> "o";
             };
 
-            case e -> switch (yunwei)
+            case ë -> switch (yunwei)
             {
                 case u, n, t -> "ε";
                 default -> "e";

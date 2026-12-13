@@ -103,7 +103,7 @@ public class LACPinyin extends UniPinyin
         ı("ı", "1"),
         a("a", "2"),
         o("o", "3"),
-        e("e", "4"),
+        ë("ë", "4"),
         ẹ("ẹ", "5"),
         ọ("ọ", "6"),
         u("u", "7"),
@@ -328,7 +328,7 @@ public class LACPinyin extends UniPinyin
     {
         try
         {
-            StringRef syll = new StringRef(s.getSyll());
+            StringRef syll = new StringRef(PinyinCommon.e_Ng(s.getSyll()));
             var tone = s.getTone();
 
             yinjieOrDandu = Either.firstNonNull(
@@ -467,13 +467,11 @@ public class LACPinyin extends UniPinyin
 
             s = s.replace("ọ", "ö");
 
-            s = s.replace("e", "ë");
-
             String t = p.getMark();
 
             if (s.contains("iu")) return s.replace("u", "u" + t);
 
-            for (String i : "aoöeẹëiuü".split(""))
+            for (String i : "aoöẹëiuü".split(""))
                 if (s.contains(i)) return s.replace(i, i + t);
 
             // 例外：没有主元音m n ng，只有ng要特殊处理
@@ -502,11 +500,11 @@ public class LACPinyin extends UniPinyin
 
             if (scheme == KeyboardScheme.YZC)
             {
-                s = s.replace("ẹ", "ee").replace("ọ", "oe");
+                s = s.replace("ë", "e").replace("ẹ", "ee").replace("ọ", "oe");
             }
             else
             {
-                s = s.replace("e", "ee").replace("ẹ", "ir").replace("ọ", "eo");
+                s = s.replace("ë", "ee").replace("ẹ", "ir").replace("ọ", "eo");
             }
 
             s = PinyinCommon.d_ZCS(s);
@@ -538,26 +536,23 @@ public class LACPinyin extends UniPinyin
                 s = s
                         .replace("ê", "ë")
                         .replace("ee", "ẹ")
-                        .replace("eo", "ọ").replace("oe", "ọ");
+                        .replace("eo", "ọ").replace("oe", "ọ")
+                        .replace("e", "ë");
             }
             else
             {
                 s = s
                         .replace("ee", "ë").replace("ê", "ë") // ee ê → ë
-                        .replace("e", "ẹ").replace("ir", "ẹ") // e ir → ẹ
-                        .replace("eo", "ọ").replace("oe", "ọ");
+                        .replace("eo", "ọ").replace("oe", "ọ")
+                        .replace("e", "ẹ").replace("ir", "ẹ"); // e ir → ẹ
             }
 
 
             // 特殊汉字
             s = s.replace("fui", "fẹi").replace("fi", "fẹi");
 
-            // 恢复 ë 的转义
-            s = s.replace("ë", "e");
-
             s = PinyinCommon.e_ZCS(s);
             s = s.replaceFirst("^([zcs])ï", "$1ı");
-            s = PinyinCommon.e_Ng(s);
 
             // i u ü 问题
             s = PinyinCommon.e_Yi(s);
@@ -566,23 +561,23 @@ public class LACPinyin extends UniPinyin
             s = PinyinCommon.e_Ü_V_Yu(s);
 
             // 双韵母的模糊处理
-            // 匹配：普通话常见但是不符合的： ao->au  iau->ieu  ou->eu  iou->iu uei->ui
+            // 匹配：普通话常见但是不符合的： ao->au  iau->iëu  ou->ëu  iou->iu uei->ui
             if (s.contains("ao")) s = s.replace("ao", "au");
-            if (s.contains("iau")) s = s.replace("iau", "ieu");
+            if (s.contains("iau")) s = s.replace("iau", "iëu");
             if (s.contains("ou"))
             {
                 if (s.contains("iou"))
                     s = s.replace("iou", "iu");
-                else s = s.replace("ou", "eu");
+                else s = s.replace("ou", "ëu");
             }
             if (s.contains("uei")) s = s.replace("uei", "ui");
 
             // 鼻韵母的模糊处理
-            // 匹配：普通话常见但是不符合的： ian->ien  üan->üon  uen->un
-            s = s.replaceAll("ian$", "ien"); // 用$防止iang
+            // 匹配：普通话常见但是不符合的： ian->iën  üan->üon  uen->un
+            s = s.replaceAll("ian$", "iën"); // 用$防止iang
             s = s.replace("üan", "üon");
             s = s.replace("uen", "un");
-            s = s.replace("üŋ", "iuŋ");
+            s = s.replace("üng", "iung");
 
 
             var t = p.getTone();
@@ -607,15 +602,15 @@ public class LACPinyin extends UniPinyin
     {
         private static String format(LACPinyin p)
         {
-            String syllable = p.yinjieOrDandu.fold(DanDu::toString, y ->
+            String syllable = p.yinjieOrDandu.fold(d -> PinyinCommon.d_Ng(d.toString()), y ->
             {
-                String s = y.toString();
+                String s = PinyinCommon.d_Ng(y.toString());
                 if (y.shengmu != ShengMu.$) return s;
 
                 if (y.jiemu == JieMu.i)
                 {
                     String rest = s.substring(1);
-                    if (StringTool.existStartWith(rest, "a", "o", "ọ", "e", "ẹ", "uŋ"))
+                    if (StringTool.existStartWith(rest, "a", "o", "ọ", "ë", "ẹ", "ung"))
                         return "y" + rest;
                     if (ObjectTool.existEqual(rest, "u", "ut", "uk"))
                         return "yiu" + rest.substring(1);
@@ -625,16 +620,15 @@ public class LACPinyin extends UniPinyin
                 {
                     String rest = s.substring(1);
                     if (rest.startsWith("a") || rest.startsWith("o") || rest.startsWith("ọ")
-                            || rest.startsWith("e") || rest.startsWith("ẹ") || rest.startsWith("i")) return "w" + rest;
+                            || rest.startsWith("ë") || rest.startsWith("ẹ") || rest.startsWith("i")) return "w" + rest;
                     return "wu" + rest;
                 }
                 return s;
             });
 
             syllable = PinyinCommon.d_ZCS(syllable);
-            syllable = PinyinCommon.d_Ng(syllable);
             syllable = syllable.replace("ẹi", "ui")
-                    .replace("e", "ê").replace("ẹ", "e")
+                    .replace("ë", "ê").replace("ẹ", "e")
                     .replace("ọ", "eo").replace("ü", "yu");
             syllable = syllable.replaceFirst("^([zcs])i", "$1ï");
             return syllable + p.getToneStr();

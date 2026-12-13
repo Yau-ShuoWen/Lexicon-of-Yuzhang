@@ -36,7 +36,7 @@ public final class Dict_NanchangFangyanYanjiu extends LACNormalDict
 
     private String handleYunMu(LACPinyin.YunMu m, LACPinyin.YunWei w)
     {
-        if (m == LACPinyin.YunMu.e) return "e";
+        if (m == LACPinyin.YunMu.ë) return "e";
         return Dict_NanchangFangyanCidian.INSTANCE.handleYunMu(m, w);
     }
 

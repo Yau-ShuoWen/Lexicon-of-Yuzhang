@@ -12,7 +12,7 @@ public final class Dict_NanchanghuaYindang extends LACNormalDict
 {
     public static final Dict_NanchanghuaYindang INSTANCE = new Dict_NanchanghuaYindang();
 
-    private static final YunSupport SUPPORT = Dict_NanchangFangyanCidian.SUPPORT.remove("oi", "ei");
+    private static final YunSupport SUPPORT = Dict_NanchangFangyanCidian.SUPPORT.remove("oi", "ëi");
 
     private Dict_NanchanghuaYindang()
     {
@@ -82,7 +82,7 @@ public final class Dict_NanchanghuaYindang extends LACNormalDict
 
              */
 
-            case e -> switch (w)
+            case ë -> switch (w)
             {
                 case u, n, t -> "ε";
                 default -> "e";

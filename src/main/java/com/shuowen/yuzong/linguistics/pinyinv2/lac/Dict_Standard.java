@@ -77,7 +77,7 @@ public final class Dict_Standard extends LACDictionary
                 case ŋ, k -> "ɔ";
                 default -> "o";
             };
-            case e -> switch (yunwei)
+            case ë -> switch (yunwei)
             {
                 case u, n, t -> "ε";
                 default -> "e";
