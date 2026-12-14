@@ -6,7 +6,6 @@ import com.shuowen.yuzong.dict.data.model.Word.CiyuEntity;
 import com.shuowen.yuzong.dict.hanzi.domain.HanziPronunciation;
 import com.shuowen.yuzong.dict.hanzi.mapper.HanziMapper;
 import com.shuowen.yuzong.linguistics.pinyinv2.UniPinyin;
-import com.shuowen.yuzong.linguistics.util.SplitedPinyin;
 import com.shuowen.yuzong.util.core.Dialect;
 import com.shuowen.yuzong.util.json.JsonTool;
 import org.springframework.stereotype.Service;
@@ -63,7 +62,7 @@ public class PronunciationAuditService
                            Map<CharacterPair, Set<Integer>> hanziIds, Set<String> knownCharacters,
                            List<Finding> result)
     {
-        List<SplitedPinyin> pinyins = JsonTool.readJson(word.getMainPy(), new TypeReference<>() {});
+        List<String> pinyins = JsonTool.readJson(word.getMainPy(), new TypeReference<>() {});
         if (pinyins == null) pinyins = List.of();
         String[] sc = codePoints(word.getSc());
         String[] tc = codePoints(word.getTc());
@@ -75,7 +74,7 @@ public class PronunciationAuditService
         }
         for (int i = 0; i < pinyins.size(); i++)
         {
-            String raw = pinyins.get(i) == null ? null : pinyins.get(i).toString();
+            String raw = pinyins.get(i);
             CharacterPair pair = new CharacterPair(sc[i], tc[i]);
             Set<Integer> ids = hanziIds.getOrDefault(pair, Set.of());
             Integer hanziId = ids.size() == 1 ? ids.iterator().next() : null;
@@ -121,8 +120,7 @@ public class PronunciationAuditService
         if (value == null) return null;
         try
         {
-            var parsed = dialect.tryCreatePinyin(SplitedPinyin.of(value));
-            return parsed.isEmpty() ? null : parsed.getValue();
+            return dialect.trustedCreatePinyin(value);
         } catch (RuntimeException ignored)
         {
             return null;

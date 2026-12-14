@@ -79,7 +79,7 @@ public final class Dict_NanchangYinxiYanshiBiaoyin extends LACNormalDict
                 case $ -> "o"; case n -> "on"; case ŋ -> "ɔːŋ";
                 case t -> "œt"; case k -> "oʔ"; default -> null;
             };
-            case e -> switch (w)
+            case ë -> switch (w)
             {
                 case u -> "εʊ"; case n -> "en"; case t -> "εt"; case k -> "εʔ"; default -> null;
             };
@@ -113,7 +113,7 @@ public final class Dict_NanchangYinxiYanshiBiaoyin extends LACNormalDict
             {
                 case ŋ -> "ɪɔːŋ"; case k -> "ɪoʔ"; default -> null;
             };
-            case e -> switch (w)
+            case ë -> switch (w)
             {
                 case $ -> "ɪᴇ"; case u -> "ɪeʊ"; case n -> "ien"; case t -> "ɪᴇ"; default -> null;
             };
@@ -143,7 +143,7 @@ public final class Dict_NanchangYinxiYanshiBiaoyin extends LACNormalDict
             {
                 case $ -> "ʊo"; case n -> "ʊon"; case k -> "ʊoʔ"; default -> null;
             };
-            case e -> w == LACPinyin.YunWei.t ? "ʊεt" : null;
+            case ë -> w == LACPinyin.YunWei.t ? "ʊεt" : null;
             default -> null;
         };
     }
@@ -157,7 +157,7 @@ public final class Dict_NanchangYinxiYanshiBiaoyin extends LACNormalDict
                 case $ -> "y"; case n -> "yɪn"; case t -> "yt"; default -> null;
             };
             case a -> w == LACPinyin.YunWei.$ ? "yᴀ" : null;
-            case e -> switch (w)
+            case ë -> switch (w)
             {
                 case n -> "yen"; case t -> "yᴇt"; default -> null;
             };

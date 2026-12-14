@@ -97,6 +97,8 @@ public enum Dialect
     {
         var pinyin = creatorFromSplitedPinyin.apply(py);
         if (pinyin.isEmpty()) throw new IllegalArgumentException("来自信任端的拼音无效。文本：" + py);
+        if (this == LAC && !pinyin.getValue().toDatabasePinyin().toString(true).equals(py.toString()))
+            throw new IllegalArgumentException("数据库中的南昌话拼音不是 ng、ë 格式：" + py);
         return (T) pinyin.getValue();
     }
 

@@ -12,7 +12,7 @@ public final class Dict_HanyuFangyinZihui extends LACNormalDict
 {
     public static final Dict_HanyuFangyinZihui INSTANCE = new Dict_HanyuFangyinZihui();
 
-    private static final YunSupport SUPPORT = Dict_NanchangFangyanCidian.SUPPORT.remove("oi", "ei");
+    private static final YunSupport SUPPORT = Dict_NanchangFangyanCidian.SUPPORT.remove("oi", "ëi");
 
     private Dict_HanyuFangyinZihui()
     {
@@ -45,7 +45,7 @@ public final class Dict_HanyuFangyinZihui extends LACNormalDict
             case ı -> "ɿ";
             case a -> "a";
             case o -> "ɔ";
-            case e -> "ε";
+            case ë -> "ε";
             case ẹ, ọ -> "ə";
             case u -> "u";
         };

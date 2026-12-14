@@ -10,7 +10,7 @@ public final class Dict_GanFangyanGaiyao extends LACNormalDict
 {
     public static final Dict_GanFangyanGaiyao INSTANCE = new Dict_GanFangyanGaiyao();
 
-    private static final YunSupport SUPPORT = Dict_NanchangFangyanCidian.SUPPORT.remove("oi", "ei");
+    private static final YunSupport SUPPORT = Dict_NanchangFangyanCidian.SUPPORT.remove("oi", "ëi");
 
     private Dict_GanFangyanGaiyao()
     {
@@ -42,7 +42,7 @@ public final class Dict_GanFangyanGaiyao extends LACNormalDict
             case ı -> "ɿ";
             case a -> "a";
             case o -> "o";
-            case e -> "e";
+            case ë -> "e";
             case ẹ -> w == LACPinyin.YunWei.i ? "ə" : "ɪ";
             case ọ -> "ə";
             case u -> "u";

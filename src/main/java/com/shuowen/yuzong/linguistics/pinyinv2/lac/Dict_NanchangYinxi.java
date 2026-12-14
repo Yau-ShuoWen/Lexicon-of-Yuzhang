@@ -13,10 +13,10 @@ public final class Dict_NanchangYinxi extends LACNormalDict
     public static final Dict_NanchangYinxi INSTANCE = new Dict_NanchangYinxi();
 
     private static final YunSupport SUPPORT = Dict_NanchangFangyanCidian.SUPPORT
-            .add("üa").remove("e", "ue", "üe")       // a ia ua üa ie
-            .remove("oi", "ei")                // ai uai ui
-            .add("üen", "üet").remove("üon", "üot")  // 认为 üe 更贴近
-            .remove("uoŋ", "uot", "uak", "ek")
+            .add("üa").remove("ë", "uë", "üë")       // a ia ua üa ië
+            .remove("oi", "ëi")                // ai uai ui
+            .add("üën", "üët").remove("üon", "üot")  // 认为 üë 更贴近
+            .remove("uoŋ", "uot", "uak", "ëk")
             .add("ul");//神人
 
     private Dict_NanchangYinxi()
@@ -69,26 +69,26 @@ public final class Dict_NanchangYinxi extends LACNormalDict
             case "üa" -> "ya";
 
             // 元音韵尾
-            case "eu" -> "eu";
-            case "ieu" -> "ieu";
+            case "ëu" -> "eu";
+            case "iëu" -> "ieu";
             case "ẹu" -> "eu";
             case "ẹi" -> "ui";
 
-            case "en" -> "en";
+            case "ën" -> "en";
             case "ẹn" -> "ən";
-            case "ien" -> "ien";
+            case "iën" -> "ien";
             case "un" -> "uən";
             case "ün" -> "yin";
-            case "üen" -> "yen";
+            case "üën" -> "yen";
             case "oŋ" -> "oŋ";
             case "ioŋ" -> "ioŋ";
             case "iuŋ" -> "yuŋ";
             case "ot" -> "œt";
             case "ẹt" -> "ət";
             case "ut" -> "uət";
-            case "üet" -> "yεt";
+            case "üët" -> "yεt";
             case "ok" -> "oʔ";
-            case "ek" -> "εʔ";
+            case "ëk" -> "εʔ";
             case "iok" -> "ioʔ";
             case "iuk" -> "yuʔ";
             case "uok" -> "uoʔ";
