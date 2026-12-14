@@ -443,7 +443,7 @@ public class LACPinyin extends UniPinyin
     @Override
     public DatabasePinyin toDatabasePinyin()
     {
-        return DatabasePinyin.of(getSyll() + getToneStr());
+        return DatabasePinyin.of(PinyinCommon.d_Ng(getSyll()) + getToneStr());
     }
 
 
