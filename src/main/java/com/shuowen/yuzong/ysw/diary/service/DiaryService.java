@@ -5,12 +5,15 @@ import com.shuowen.yuzong.util.ext.list.ListTool;
 import com.shuowen.yuzong.util.text.ScTcRegex;
 import com.shuowen.yuzong.util.text.UString;
 import com.shuowen.yuzong.util.tuple.Maybe;
+import com.shuowen.yuzong.util.err.APIException;
+import com.shuowen.yuzong.util.tuple.HTTPCode;
 import com.shuowen.yuzong.util.tuple.Twin;
 import com.shuowen.yuzong.ysw.diary.data.*;
 import com.shuowen.yuzong.ysw.diary.mapper.DiaryMapper;
 import com.shuowen.yuzong.media.image.ImageService;
 import com.shuowen.yuzong.media.image.ImageVO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -172,9 +175,16 @@ public class DiaryService
         diary.setForFriend(null);
         diary.setForStranger(null);
 
-        if (m.insert(diary) != 1 || diary.getId() == null)
+        try
         {
-            throw new IllegalStateException("日记创建失败");
+            if (m.insert(diary) != 1 || diary.getId() == null)
+            {
+                throw new IllegalStateException("日记创建失败");
+            }
+        }
+        catch (DuplicateKeyException exception)
+        {
+            throw new APIException(HTTPCode.Conflict, "该日期和排序的日记已存在");
         }
         return editData(diary);
     }
