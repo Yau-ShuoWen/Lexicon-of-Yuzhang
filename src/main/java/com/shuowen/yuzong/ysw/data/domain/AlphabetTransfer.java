@@ -1,7 +1,7 @@
 package com.shuowen.yuzong.ysw.data.domain;
 
 import com.shuowen.yuzong.util.core.Language;
-import com.shuowen.yuzong.linguistics.Mandarin.HanPinyin;
+import com.shuowen.yuzong.linguistics.Mandarin.HanLPinyinTool;
 import com.shuowen.yuzong.linguistics.Mandarin.Zhuyin;
 import com.shuowen.yuzong.util.text.ScTcText;
 import com.shuowen.yuzong.util.tuple.Range;
@@ -24,7 +24,7 @@ public class AlphabetTransfer
             // 拼音
             case PinYin ->
             {
-                var pys = HanPinyin.textPinyin(s);
+                var pys = HanLPinyinTool.textPinyin(s);
                 String ans = ""; ;
                 for (var idx : Range.of(pys.size()))
                 {
@@ -42,7 +42,7 @@ public class AlphabetTransfer
             // 注音
             case BoPoMoFo ->
             {
-                var pys = HanPinyin.textPinyin(s);
+                var pys = HanLPinyinTool.textPinyin(s);
                 String ans = ""; ;
                 for (var idx : Range.of(pys.size()))
                 {
@@ -67,7 +67,7 @@ public class AlphabetTransfer
                         .replace("罗马字", " [Romatzyh] ")
                         .replace("羅馬字", " [Romatzyh] ");
 
-                var pys = HanPinyin.textPinyin(s);
+                var pys = HanLPinyinTool.textPinyin(s);
                 String ans = "";
 
                 for (var idx : Range.of(pys.size()))
@@ -88,7 +88,7 @@ public class AlphabetTransfer
             {
                 var tool = MdrPYSceme.of(a);
 
-                var pys = HanPinyin.textPinyin(s);
+                var pys = HanLPinyinTool.textPinyin(s);
                 String ans = "";
 
                 for (var idx : Range.of(pys.size()))
