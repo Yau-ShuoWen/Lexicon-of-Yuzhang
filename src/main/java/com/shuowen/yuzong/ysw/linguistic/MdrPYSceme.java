@@ -1,137 +1,161 @@
 package com.shuowen.yuzong.ysw.linguistic;
 
+import com.shuowen.yuzong.linguistics.Mandarin.HanPinyin;
+import com.shuowen.yuzong.linguistics.Mandarin.HanPinyin.JieMu;
+import com.shuowen.yuzong.linguistics.Mandarin.HanPinyin.ShengMu;
+import com.shuowen.yuzong.linguistics.Mandarin.HanPinyin.YunMu;
 import com.shuowen.yuzong.linguistics.Mandarin.Zhuyin;
 import com.shuowen.yuzong.linguistics.util.PinyinCommon;
 import com.shuowen.yuzong.linguistics.util.RPinyin;
 import com.shuowen.yuzong.util.err.InvalidPinyinException;
 import com.shuowen.yuzong.util.tuple.Maybe;
-import com.shuowen.yuzong.util.tuple.Pair;
 
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiFunction;
 
-/**
- * 基于替换注音符号的历史拼音方案
- */
+/** 基于普通话音节结构的拼写方案。 */
 public class MdrPYSceme
 {
+    private record SyllableKey(ShengMu shengmu, JieMu jiemu, YunMu yunmu)
+    {
+        static SyllableKey of(HanPinyin pinyin)
+        {
+            return new SyllableKey(pinyin.getShengmu(), pinyin.getJiemu(), pinyin.getYunmu());
+        }
+    }
+
+    private record FinalPart(JieMu jiemu, YunMu yunmu) {}
+
+    private record FinalKey(JieMu jiemu, YunMu yunmu, boolean zero) {}
+
     private static class Phoneme
     {
-        final Map<Zhuyin, String> rule = new LinkedHashMap<>();
+        final Map<SyllableKey, String> rule = new LinkedHashMap<>();
 
-        public Phoneme(String s)
+        Phoneme(String source)
         {
-            if (s.isEmpty()) return;
-
-            String[] writing = s.split(" ");
-
-            for (String i : writing)
+            if (source.isEmpty()) return;
+            for (String item : source.split(" "))
             {
-                var arr = i.split("->");
-                rule.put(Zhuyin.of(arr[0]), arr[1]);
+                String[] parts = item.split("->");
+                rule.put(SyllableKey.of(HanPinyin.of(parts[0])), parts[1]);
             }
         }
 
-        public Zhuyin preHandle(Zhuyin zy)
+        HanPinyin preHandle(HanPinyin pinyin)
         {
-            for (var i : rule.keySet())
-            {
-                // 两个除了声调部分都一样。
-                if (Objects.equals(zy.toStringWithoutTone(), i.toStringWithoutTone()))
-                {
-                    zy = Zhuyin.of(rule.get(i) + zy.getTheTone());
-                }
-            }
-            return zy;
+            String replacement = rule.get(SyllableKey.of(pinyin));
+            return replacement == null ? pinyin : HanPinyin.of(replacement + pinyin.getTone());
         }
     }
 
     private static class Single
     {
-        final Map<String, String> rule = new LinkedHashMap<>();
+        final Map<ShengMu, String> rule = new EnumMap<>(ShengMu.class);
+        private static final ShengMu[] ORDER = {
+                ShengMu.zh, ShengMu.ch, ShengMu.sh, ShengMu.r,
+                ShengMu.z, ShengMu.c, ShengMu.s
+        };
 
-        private static final String[] order = "ㄓ ㄔ ㄕ ㄖ ㄗ ㄘ ㄙ".split(" ");
-
-        public Single(String s)
+        Single(String source)
         {
-            String[] writing = s.split(" ");
-
-            for (int i = 0; i < Math.min(writing.length, order.length); i++)
-                rule.put(order[i], writing[i]);
-            printInfo(order, writing);
+            String[] writing = source.split(" ");
+            for (int i = 0; i < Math.min(writing.length, ORDER.length); i++)
+                rule.put(ORDER[i], writing[i]);
         }
 
-        /**
-         * 为空的情况就是这并不是一个舌音整体认读音节
-         */
-        public Maybe<String> get(Zhuyin zy)
+        Maybe<String> get(HanPinyin pinyin)
         {
-            return Maybe.uncertain(rule.get(zy.toStringWithoutTone()));
+            if (pinyin.getJiemu() != JieMu.$ || pinyin.getYunmu() != YunMu.$)
+                return Maybe.nothing();
+            return Maybe.uncertain(rule.get(pinyin.getShengmu()));
         }
     }
 
     private static class Initial
     {
-        final Map<String, String> rule = new LinkedHashMap<>();
+        final Map<ShengMu, String> rule = new EnumMap<>(ShengMu.class);
+        private static final ShengMu[] ORDER = {
+                ShengMu.b, ShengMu.p, ShengMu.m, ShengMu.f,
+                ShengMu.d, ShengMu.t, ShengMu.n, ShengMu.l,
+                ShengMu.g, ShengMu.k, ShengMu.h,
+                ShengMu.j, ShengMu.q, ShengMu.x,
+                ShengMu.zh, ShengMu.ch, ShengMu.sh,
+                ShengMu.r, ShengMu.z, ShengMu.c, ShengMu.s
+        };
 
-        private static final String[] order = "ㄅ ㄆ ㄇ ㄈ ㄉ ㄊ ㄋ ㄌ ㄍ ㄎ ㄏ ㄐ ㄑ ㄒ ㄓ ㄔ ㄕ ㄖ ㄗ ㄘ ㄙ".split(" ");
-
-        public Initial(String s)
+        Initial(String source)
         {
-            String[] writing = s.split(" ");
-            //if (writing.length != order.length)
-
-            for (int i = 0; i < Math.min(writing.length, order.length); i++)
-                rule.put(order[i], writing[i]);
-            printInfo(order, writing);
+            String[] writing = source.split(" ");
+            for (int i = 0; i < Math.min(writing.length, ORDER.length); i++)
+                rule.put(ORDER[i], writing[i]);
         }
 
-        /**
-         * 为空的情况就是这是一个零声母的音节
-         */
-        public Maybe<String> get(Zhuyin zy)
+        Maybe<String> get(HanPinyin pinyin)
         {
-            return Maybe.uncertain(rule.get(zy.getInitial()));
+            return Maybe.uncertain(rule.get(pinyin.getShengmu()));
         }
     }
 
     private static class Last
     {
-        final Map<Pair<String, Boolean>, String> rule = new LinkedHashMap<>();
-
-        private static final String[] order = "ㄚ ㄛ ㄜ ㄝ ㄞ ㄟ ㄠ ㄡ ㄢ ㄣ ㄤ ㄥ ㄦ ㄧ ㄧㄚ ㄧㄛ ㄧㄝ ㄧㄠ ㄧㄡ ㄧㄢ ㄧㄣ ㄧㄤ ㄧㄥ ㄨ ㄨㄚ ㄨㄛ ㄨㄞ ㄨㄟ ㄨㄢ ㄨㄣ ㄨㄤ ㄨㄥ ㄩ ㄩㄝ ㄩㄢ ㄩㄣ ㄩㄥ".split(" ");
-
-        public Last(String s)
+        private static FinalPart part(JieMu jiemu, YunMu yunmu)
         {
-            String[] writing = s.split(" ");
-            //if (writing.length != order.length)
+            return new FinalPart(jiemu, yunmu);
+        }
 
-            for (int i = 0; i < Math.min(writing.length, order.length); i++)
+        private static final FinalPart[] ORDER = {
+                part(JieMu.$, YunMu.a), part(JieMu.$, YunMu.o),
+                part(JieMu.$, YunMu.e), part(JieMu.$, YunMu.ê),
+                part(JieMu.$, YunMu.ai), part(JieMu.$, YunMu.ei),
+                part(JieMu.$, YunMu.ao), part(JieMu.$, YunMu.ou),
+                part(JieMu.$, YunMu.an), part(JieMu.$, YunMu.en),
+                part(JieMu.$, YunMu.ang), part(JieMu.$, YunMu.eng),
+                part(JieMu.$, YunMu.er),
+                part(JieMu.i, YunMu.$), part(JieMu.i, YunMu.a),
+                part(JieMu.i, YunMu.o), part(JieMu.i, YunMu.ê),
+                part(JieMu.i, YunMu.ao), part(JieMu.i, YunMu.ou),
+                part(JieMu.i, YunMu.an), part(JieMu.i, YunMu.en),
+                part(JieMu.i, YunMu.ang), part(JieMu.i, YunMu.eng),
+                part(JieMu.u, YunMu.$), part(JieMu.u, YunMu.a),
+                part(JieMu.u, YunMu.o), part(JieMu.u, YunMu.ai),
+                part(JieMu.u, YunMu.ei), part(JieMu.u, YunMu.an),
+                part(JieMu.u, YunMu.en), part(JieMu.u, YunMu.ang),
+                part(JieMu.u, YunMu.eng),
+                part(JieMu.ü, YunMu.$), part(JieMu.ü, YunMu.ê),
+                part(JieMu.ü, YunMu.an), part(JieMu.ü, YunMu.en),
+                part(JieMu.ü, YunMu.eng)
+        };
+
+        final Map<FinalKey, String> rule = new LinkedHashMap<>();
+
+        Last(String source)
+        {
+            String[] writing = source.split(" ");
+            for (int i = 0; i < Math.min(writing.length, ORDER.length); i++)
             {
-                String w = writing[i];
-
-                if (w.contains("/"))
+                FinalPart part = ORDER[i];
+                String value = writing[i];
+                if (value.contains("/"))
                 {
-                    var arr = w.split("/");
-                    rule.put(Pair.of(order[i], true), arr[0]);
-                    rule.put(Pair.of(order[i], false), arr[1]);
+                    String[] forms = value.split("/");
+                    rule.put(new FinalKey(part.jiemu(), part.yunmu(), true), forms[0]);
+                    rule.put(new FinalKey(part.jiemu(), part.yunmu(), false), forms[1]);
                 }
                 else
                 {
-                    rule.put(Pair.of(order[i], true), writing[i]);
-                    rule.put(Pair.of(order[i], false), writing[i]);
+                    rule.put(new FinalKey(part.jiemu(), part.yunmu(), true), value);
+                    rule.put(new FinalKey(part.jiemu(), part.yunmu(), false), value);
                 }
             }
-            printInfo(order, writing);
         }
 
-        public String get(Zhuyin zy, boolean zero)
+        String get(HanPinyin pinyin, boolean zero)
         {
-            return Maybe.exist(rule.get(Pair.of(
-                    zy.getMiddle() + zy.getLast(), zero))).getValue();
+            return Maybe.exist(rule.get(new FinalKey(pinyin.getJiemu(), pinyin.getYunmu(), zero))).getValue();
         }
     }
 
@@ -139,56 +163,15 @@ public class MdrPYSceme
     {
         final BiFunction<Integer, String, String> fun;
 
-        public Tone(BiFunction<Integer, String, String> fun)
+        Tone(BiFunction<Integer, String, String> fun)
         {
-            if (fun == null) this.fun = (tone, s) -> s; // 不加音调
-            else this.fun = fun;
+            this.fun = fun == null ? (tone, syllable) -> syllable : fun;
         }
 
-        public String format(Zhuyin zy, String s)
+        String format(HanPinyin pinyin, String syllable)
         {
-            return fun.apply(zy.getTheTone(), s);
+            return fun.apply(pinyin.getTone(), syllable);
         }
-    }
-
-    private static void printInfo(String[] order, String[] writing)
-    {
-        System.out.println();
-        System.out.println("\n==================== INFO ====================");
-        System.out.println("Expected : " + order.length);
-        System.out.println("Actual   : " + writing.length);
-        System.out.println();
-
-        int max = Math.max(order.length, writing.length);
-
-        for (int i = 0; i < max; i++)
-        {
-            String left =
-                    i < order.length
-                            ? order[i]
-                            : "<missing-order>";
-
-            String right =
-                    i < writing.length
-                            ? writing[i]
-                            : "<missing-writing>";
-
-            String mark =
-                    Objects.equals(left, right)
-                            ? " "
-                            : "*";
-
-            System.out.printf(
-                    "%2d | %-10s -> %-15s %s%n",
-                    i,
-                    left,
-                    right,
-                    mark
-            );
-        }
-
-        System.out.println("=================== ====================");
-        System.out.println();
     }
 
     private final Phoneme phoneme;
@@ -197,54 +180,45 @@ public class MdrPYSceme
     private final Last last;
     private final Tone tone;
 
-    private MdrPYSceme(Alphabet a, String single, String initial, String last, String phoneme, BiFunction<Integer, String, String> tone)
+    private MdrPYSceme(Alphabet alphabet, String single, String initial, String last,
+                       String phoneme, BiFunction<Integer, String, String> tone)
     {
-        System.out.printf("\n=============== START: %s ===============%n", a.getCode());
-
         this.single = new Single(single);
         this.initial = new Initial(initial);
         this.last = new Last(last);
         this.phoneme = new Phoneme(phoneme);
         this.tone = new Tone(tone);
-
-        System.out.printf("\n================= END =================%n");
     }
 
     private static final Map<Alphabet, MdrPYSceme> CACHE = new ConcurrentHashMap<>();
 
-    public static MdrPYSceme of(Alphabet d)
+    public static MdrPYSceme of(Alphabet alphabet)
     {
-        return switch (d)
+        return switch (alphabet)
         {
-            case Wade, BoPoMoFo2, TYPinyin -> CACHE.get(d);
+            case Wade, BoPoMoFo2, TYPinyin -> CACHE.get(alphabet);
             default -> throw new InvalidPinyinException("");
         };
     }
 
-    public RPinyin format(Zhuyin zy)
+    public RPinyin format(HanPinyin input)
     {
-        zy = phoneme.preHandle(zy);
-
-        String pinyin = "";
-
-        // 先处理整体认读
-        var ans = single.get(zy);
-        if (!ans.isEmpty())
-        {
-            pinyin = ans.getValue();
-        }
+        HanPinyin pinyin = phoneme.preHandle(input);
+        var singleForm = single.get(pinyin);
+        String result;
+        if (!singleForm.isEmpty()) result = singleForm.getValue();
         else
         {
-            ans = initial.get(zy);
-            pinyin += ans.getValueOrDefault("");
-            pinyin += last.get(zy, pinyin.isEmpty());
+            result = initial.get(pinyin).getValueOrDefault("");
+            result += last.get(pinyin, result.isEmpty());
         }
-
-        pinyin = tone.format(zy, pinyin);
-
-        return RPinyin.of(pinyin);
+        return RPinyin.of(tone.format(pinyin, result));
     }
 
+    public RPinyin format(Zhuyin input)
+    {
+        return format(input.getHan());
+    }
     // 初始化
     static
     {

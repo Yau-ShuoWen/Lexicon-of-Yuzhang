@@ -95,7 +95,7 @@ public class AlphabetTransfer
                 {
                     try
                     {
-                        ans += tool.format(Zhuyin.tryOf(pys.get(idx).getValue()).getValue());
+                        ans += tool.format(pys.get(idx).getValue());
                     } catch (Exception e)
                     {
                         ans += String.format("%s", s.charAt(idx));
