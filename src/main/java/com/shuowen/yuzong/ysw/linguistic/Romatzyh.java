@@ -19,7 +19,7 @@ public class Romatzyh
             Map.entry("ㄚ", new String[][]{{"a", "a"}, {"ar", "ar"}, {"aa", "aa"}, {"ah", "ah"}, {"aq", "aq"}}),
             Map.entry("ㄛ", new String[][]{{"o", "o"}, {"or", "or"}, {"oo", "oo"}, {"oh", "oh"}, {"oq", "oq"}}),
             Map.entry("ㄜ", new String[][]{{"e", "e"}, {"er", "er"}, {"ee", "ee"}, {"eh", "eh"}, {"/", "/"}}),
-            Map.entry("ㄝ", new String[][]{{"é", "é"}, {"ér", "ér"}, {"éé", "éé"}, {"éh", "éh"}, {"éq", "éq"}}),
+            Map.entry("ㄝ", new String[][]{{"è", "è"}, {"èr", "èr"}, {"èe", "èe"}, {"èh", "èh"}, {"èq", "èq"}}),
             Map.entry("ㄞ", new String[][]{{"ai", "ai"}, {"air", "air"}, {"ae", "ae"}, {"ay", "ay"}, {"/", "/"}}),
             Map.entry("ㄟ", new String[][]{{"ei", "ei"}, {"eir", "eir"}, {"eei", "eei"}, {"ey", "ey"}, {"/", "/"}}),
             Map.entry("ㄠ", new String[][]{{"au", "au"}, {"aur", "aur"}, {"ao", "ao"}, {"aw", "aw"}, {"/", "/"}}),
@@ -54,6 +54,18 @@ public class Romatzyh
 
     public static RPinyin format(Zhuyin s)
     {
+        // 少数音节的调式拼写不服从下方通用的声韵变换。
+        String exceptional = switch (s.getHan().getSyll())
+        {
+            case "lo" -> switch (s.getTheTone()) { case 1 -> "lo"; case 2 -> "lor"; default -> null; };
+            case "nia" -> switch (s.getTheTone()) { case 1 -> "nia"; case 2 -> "niar"; case 3 -> "niaa"; default -> null; };
+            case "chua" -> switch (s.getTheTone()) { case 2 -> "chuar"; case 3 -> "chuaa"; default -> null; };
+            case "wa" -> s.getTheTone() == 3 ? "waa" : null;
+            case "wan" -> s.getTheTone() == 4 ? "wann" : null;
+            default -> null;
+        };
+        if (exceptional != null) return RPinyin.of(exceptional);
+
         String Sheng, Yun;
         Sheng = switch (s.getInitial())
         {

@@ -84,7 +84,7 @@ public class AlphabetTransfer
             }
 
             // 基于汉语拼音替换的拼音方案
-            case Wade, BoPoMoFo2, TYPinyin ->
+            case Wade, BoPoMoFo2, TYPinyin, HanYale, HanEFEO, HanGerman ->
             {
                 var tool = MdrPYSceme.of(a);
 

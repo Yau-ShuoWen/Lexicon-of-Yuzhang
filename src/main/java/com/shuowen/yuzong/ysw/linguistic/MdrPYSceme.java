@@ -175,6 +175,7 @@ public class MdrPYSceme
     }
 
     private final Phoneme phoneme;
+    private final Alphabet alphabet;
     private final Single single;
     private final Initial initial;
     private final Last last;
@@ -183,6 +184,7 @@ public class MdrPYSceme
     private MdrPYSceme(Alphabet alphabet, String single, String initial, String last,
                        String phoneme, BiFunction<Integer, String, String> tone)
     {
+        this.alphabet = alphabet;
         this.single = new Single(single);
         this.initial = new Initial(initial);
         this.last = new Last(last);
@@ -196,7 +198,7 @@ public class MdrPYSceme
     {
         return switch (alphabet)
         {
-            case Wade, BoPoMoFo2, TYPinyin -> CACHE.get(alphabet);
+            case Wade, BoPoMoFo2, TYPinyin, HanYale, HanEFEO, HanGerman -> CACHE.get(alphabet);
             default -> throw new InvalidPinyinException("");
         };
     }
@@ -209,10 +211,66 @@ public class MdrPYSceme
         if (!singleForm.isEmpty()) result = singleForm.getValue();
         else
         {
-            result = initial.get(pinyin).getValueOrDefault("");
-            result += last.get(pinyin, result.isEmpty());
+            String onset = initial.get(pinyin).getValueOrDefault("");
+            result = specialSpelling(pinyin, onset);
+            if (result == null) result = onset + last.get(pinyin, onset.isEmpty());
         }
         return RPinyin.of(tone.format(pinyin, result));
+    }
+
+    /** 声韵拼接之外的少数正字法变体。 */
+    private String specialSpelling(HanPinyin pinyin, String onset)
+    {
+        ShengMu sheng = pinyin.getShengmu();
+        JieMu jie = pinyin.getJiemu();
+        YunMu yun = pinyin.getYunmu();
+        return switch (alphabet)
+        {
+            case TYPinyin -> (jie == JieMu.$ && yun == YunMu.eng &&
+                    (sheng == ShengMu.$ || sheng == ShengMu.f)) ? onset + "ong" : null;
+            case Wade -> (jie == JieMu.u && yun == YunMu.ei &&
+                    (sheng == ShengMu.g || sheng == ShengMu.k)) ? onset + "uei" : null;
+            case HanYale ->
+            {
+                if (sheng == ShengMu.l && jie == JieMu.$ && yun == YunMu.o) yield "lo";
+                if (sheng == ShengMu.x && jie == JieMu.i &&
+                        (yun == YunMu.$ || yun == YunMu.en || yun == YunMu.eng))
+                    yield "sy" + (yun == YunMu.$ ? "i" : yun == YunMu.en ? "in" : "ing");
+                yield null;
+            }
+            case HanEFEO ->
+            {
+                if (jie == JieMu.u && yun == YunMu.o &&
+                        (sheng == ShengMu.c || sheng == ShengMu.d || sheng == ShengMu.n ||
+                                sheng == ShengMu.r || sheng == ShengMu.s || sheng == ShengMu.t || sheng == ShengMu.z))
+                    yield onset + "o";
+                if (sheng == ShengMu.l && jie == JieMu.i && (yun == YunMu.a || yun == YunMu.ang))
+                    yield "le" + (yun == YunMu.a ? "a" : "ang");
+                if (sheng == ShengMu.l && jie == JieMu.u && yun == YunMu.en) yield "loun";
+                if (sheng == ShengMu.m && jie == JieMu.i && yun == YunMu.an) yield "mian";
+                if (sheng == ShengMu.n && jie == JieMu.ü && yun == YunMu.ê) yield "nio";
+                if (sheng == ShengMu.s && jie == JieMu.$ && (yun == YunMu.en || yun == YunMu.eng))
+                    yield "së" + (yun == YunMu.en ? "n" : "ng");
+                yield null;
+            }
+            case HanGerman ->
+            {
+                if (jie == JieMu.u && yun == YunMu.o &&
+                        (sheng == ShengMu.g || sheng == ShengMu.h || sheng == ShengMu.k))
+                    yield onset + "uo";
+                if (jie == JieMu.u && yun == YunMu.ei &&
+                        (sheng == ShengMu.k || sheng == ShengMu.z)) yield onset + "ue";
+                if (sheng == ShengMu.h && jie == JieMu.$ && yun == YunMu.e) yield "ho";
+                if (sheng == ShengMu.l && jie == JieMu.i && yun == YunMu.ou) yield "liou";
+                if (sheng == ShengMu.l && jie == JieMu.ü && yun == YunMu.an) yield "lüän";
+                if (sheng == ShengMu.d && jie == JieMu.i && yun == YunMu.ang) yield "diäng";
+                if (sheng == ShengMu.sh && jie == JieMu.$ && yun == YunMu.ei) yield "schei";
+                if (sheng == ShengMu.x && jie == JieMu.i && yun == YunMu.ao) yield "hsiao";
+                if (sheng == ShengMu.k && jie == JieMu.u && yun == YunMu.$) yield "gu";
+                yield null;
+            }
+            default -> null;
+        };
     }
 
     public RPinyin format(Zhuyin input)
@@ -226,7 +284,7 @@ public class MdrPYSceme
                 Alphabet.BoPoMoFo2,
                 "jr chr shr r tz tsz sz",
                 "b p m f d t n l g k h j ch sh j ch sh r tz ts s",
-                "a o e e ai ei au ou an en ang eng er yi/i ya/ia yo/io ye/ie yau/iao you/iou yan/ian yin/in yang/iang ying/ing wu/u wa/ua wo/uo wai/uai wei/uei wan/uan wen/uen wang/uang weng/ung yu/iu yue/iue yuan/iuan yun/iun yung/iung",
+                "a o e ê ai ei au ou an en ang eng er yi/i ya/ia yo/io ye/ie yau/iau you/iou yan/ian yin/in yang/iang ying/ing wu/u wa/ua wo/uo wai/uai wei/uei wan/uan wen/uen wang/uang weng/ung yu/iu yue/iue yuan/iuan yun/iun yung/iung",
                 "",
                 (tone, syll) ->
                 {
@@ -249,7 +307,7 @@ public class MdrPYSceme
                 Alphabet.TYPinyin,
                 "jhih chih shih rih zih cih sih",
                 "b p m f d t n l g k h j c s jh ch sh r z c s",
-                "a o e e ai ei au ou an en ang eng er yi/i ya/ia yo/io ye/ie yao/iao you/iou yan/ian yin/in yang/iang ying/ing wu/u wa/ua wo/uo wai/uai wei/uei wan/uan wun/un wang/uang wong/ong yu yue yuan yun yong",
+                "a o e e ai ei ao ou an en ang eng er yi/i ya/ia yo/io ye/ie yao/iao you/iou yan/ian yin/in yang/iang ying/ing wu/u wa/ua wo/uo wai/uai wei/uei wan/uan wun/un wang/uang wong/ong yu yue yuan yun yong",
                 "",
                 (tone, syll) ->
                 {
@@ -270,18 +328,31 @@ public class MdrPYSceme
                 Alphabet.Wade,
                 "chih chʻih shih jih tzŭ tzʻŭ ssŭ",
                 "p pʻ m f t tʻ n l k kʻ h ch chʻ hs ch chʻ sh j ts tsʻ s",
-                "a o ê eh ai ei ao ou an ên ang êng êrh i ya/ia yo/io yeh/ieh yao/iao yu/iu yen/ien yin/in yang/iang ying/ing wu/u wa/ua wo/uo wai/uai wei/ui wan/uan wen/un wang/uang wêng/ung yü/ü yüeh/üeh yüan/üan yün/ün yung/iung",
-                "ge->go ke->ko he->ho duo->do tuo->to nuo->no luo->lo zhuo->zho chuo->cho shuo->sho ruo->ro zuo->zo cuo->co suo->so",
+                "a o ê eh ai ei ao ou an ên ang êng êrh i ya/ia yo/io yeh/ieh yao/iao yu/iu yen/ien yin/in yang/iang ying/ing wu/u wa/ua wo/uo wai/uai wei/ui wan/uan wên/un wang/uang wêng/ung yü/ü yüeh/üeh yüan/üan yün/ün yung/iung",
+                "ge->go ke->ko he->ho duo->do tuo->to nuo->no luo->lo zhuo->zho chuo->cho ruo->ro zuo->zo cuo->co suo->so",
                 (tone, syll) -> syll + PinyinCommon.toSuperScript(tone)
         ));
 
-        CACHE.put(Alphabet.HanYale,new MdrPYSceme(
+        CACHE.put(Alphabet.HanYale, new MdrPYSceme(
                 Alphabet.HanYale,
                 "jr chr shr r dz tsz sz",
-                "b p m f d t n l g k h jy chy sy j ch sh r dz ts s",
-                "a wo e e ai ei au ou an en ang eng ya ye yau you yan yin yang ying wa wo wai wei wan wen wang weng/ung yu ywe ywan yun yung",
-                "",
-                null
+                "b p m f d t n l g k h j ch s j ch sh r dz ts s",
+                "a o/wo e e ai ei au ou an en ang eng er yi/i ya yo ye yau you yan yin/in yang ying/ing wu/u wa wo wai wei wan wen/wun wang weng/ung yu ywe ywan yun yung",
+                "", null
+        ));
+        CACHE.put(Alphabet.HanEFEO, new MdrPYSceme(
+                Alphabet.HanEFEO,
+                "tche tch'e che je tseu ts'eu sseu",
+                "p p' m f t t' n l k k' h k k' h tch tch' ch j ts ts' s",
+                "a o ngo/ö e ngai/ai ei ngao/ao ngeou/eou ngan/an ngen/en ngang/ang ngeng/eng eul yi/i ya/ia yo/io ye/ie yao/iao yeou/ieou yen/ien yin/in yang/iang ying/ing wou/ou wa/oua wo/ouo wai/ouai wei/ouei wan/ouan wen/ouen wang/ouang weng/ong yu/iu yue/iue yuan/iuan yun/iun yong/iong",
+                "", null
+        ));
+        CACHE.put(Alphabet.HanGerman, new MdrPYSceme(
+                Alphabet.HanGerman,
+                "dschï tschï schï jï dsï tsï sï",
+                "b p m f d t n l g k h dj tj hs dsch tsch sch j ds ts s",
+                "a o o/ö ä ai e au ou an ën ang ëng örl i ya/ia yo/io yä/iä yau/iau yu/iu yän/iän yin/in yang/iang ying/ing wu/u wa/ua wo/o wai/uai we/ui wan/uan wën/un wang/uang wëng/ung yü/ü yüä/üä yüan/üan yün/ün yung/iung",
+                "", null
         ));
 
 

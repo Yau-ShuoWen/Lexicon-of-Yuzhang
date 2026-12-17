@@ -248,6 +248,7 @@ public class HanPinyin
             case "ㄚ" -> "a";
             case "ㄛ" -> "o";
             case "ㄜ" -> "e";
+            case "ㄝ" -> "ê";
             case "ㄞ" -> "ai";
             case "ㄟ" -> "ei";
             case "ㄠ" -> "ao";
@@ -309,6 +310,7 @@ public class HanPinyin
                 "a", "aāáǎà".split(""),
                 "o", "oōóǒò".split(""),
                 "e", "eēéěè".split(""),
+                "ê", new String[]{"ê", "ê̄", "ế", "ê̌", "ề"},
                 "i", "iīíǐì".split(""),
                 "u", "uūúǔù".split(""),
                 "ü", "üǖǘǚǜ".split("")
@@ -317,7 +319,7 @@ public class HanPinyin
         // iu是特殊规则的例外，改变后直接返回
         if (syll.contains("iu")) return RPinyin.of(syll.replace("u", map.get("u")[tone]));
         // 通常情况按照顺序识别
-        for (String i : "aoeiuü".split(""))
+        for (String i : "aoeêiuü".split(""))
             if (syll.contains(i)) return RPinyin.of(syll.replace(i, map.get(i)[tone]));
         // 例外抛出异常，有限的校验
         throw new InvalidPinyinException("无效拼音：" + split);
