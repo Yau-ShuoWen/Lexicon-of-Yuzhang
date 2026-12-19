@@ -84,7 +84,12 @@ public class AlphabetTable
 
     public AlphabetTable(String json, Language l)
     {
-        var data=readJson(json,new TypeReference<List<Pair<Map<String, String>, List<List<List<String>>>>>>() {});
-        table = ListTool.mapping(data,i -> new Grid(i, l));
+        if (json == null || json.isBlank())
+        {
+            table = List.of();
+            return;
+        }
+        var data = readJson(json, new TypeReference<List<Pair<Map<String, String>, List<List<List<String>>>>>>() {});
+        table = data == null ? List.of() : ListTool.mapping(data, i -> new Grid(i, l));
     }
 }
