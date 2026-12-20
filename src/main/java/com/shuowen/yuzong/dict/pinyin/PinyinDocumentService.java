@@ -103,6 +103,7 @@ public class PinyinDocumentService
                         if (key.isEmpty() || !itemKeys.add(key)) throw new IllegalArgumentException("拼音格子的 key 为空或重复：" + key);
                         if (item.path("standard").asText("").isBlank())
                             throw new IllegalArgumentException("拼音格子的显示内容不能为空：" + key);
+                        if (item.has("description")) validatePair(item.path("description"), "格子“" + item.path("standard").asText() + "”的说明");
                         if (!item.path("children").isArray()) throw new IllegalArgumentException("子项格式不正确");
                         for (JsonNode child : item.path("children"))
                         {
