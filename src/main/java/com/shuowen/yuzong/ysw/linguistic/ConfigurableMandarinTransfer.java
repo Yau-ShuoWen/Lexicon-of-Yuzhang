@@ -16,7 +16,7 @@ public final class ConfigurableMandarinTransfer
 
     private static final UnaryOperator<String> PASCAL = syllable ->
     {
-        String result = syllable.replace("v", "ü");
+        String result = syllable.replace("v", "ü").replaceFirst("^([jqx])u", "$1ü");
         if (result.startsWith("yu")) result = "ü" + result.substring(2);
         else if (result.startsWith("yi")) result = "i" + result.substring(2);
         else if (result.startsWith("y")) result = "i" + result.substring(1);
