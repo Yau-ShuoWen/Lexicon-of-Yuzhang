@@ -105,9 +105,41 @@ public class AlphabetEditController
                 {
                     if (!group.isArray()) invalidTable();
                     for (JsonNode item : group)
-                        if (!item.isTextual() || item.asText().isBlank()) invalidTable();
+                        validateItem(item);
                 }
             }
+        }
+    }
+
+    private void validateItem(JsonNode item)
+    {
+        if (item.isTextual())
+        {
+            if (item.asText().isBlank()) invalidTable();
+            return;
+        }
+        if (!item.isObject() || !item.path("standard").isTextual()
+                || item.path("standard").asText().isBlank()) invalidTable();
+
+        JsonNode children = item.path("children");
+        if (!children.isMissingNode())
+        {
+            if (!children.isArray()) invalidTable();
+            for (JsonNode child : children)
+                if (!child.isTextual()) invalidTable();
+        }
+
+        JsonNode description = item.path("description");
+        if (!description.isMissingNode())
+        {
+            JsonNode sc = description.path("sc");
+            JsonNode tc = description.path("tc");
+            if (!sc.isTextual() || !tc.isTextual()
+                    || sc.asText().codePointCount(0, sc.asText().length())
+                    != tc.asText().codePointCount(0, tc.asText().length())) invalidTable();
+            JsonNode machineSide = description.path("machineSide");
+            if (!machineSide.isMissingNode() && (!machineSide.isTextual()
+                    || !Set.of("sc", "tc").contains(machineSide.asText()))) invalidTable();
         }
     }
 
