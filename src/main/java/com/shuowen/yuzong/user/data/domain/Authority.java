@@ -8,6 +8,7 @@ public enum Authority
     DIARY_READ_PROTECTED("diary.read.protected"),
     DIARY_READ_PRIVATE("diary.read.private"),
     DIARY_EDIT("diary.edit"),
+    ALPHABET_EDIT("alphabet.edit"),
 
     DEV_ACCESS("dev.access"),
     DICT_EDIT_VIEW("dict.edit.view"),

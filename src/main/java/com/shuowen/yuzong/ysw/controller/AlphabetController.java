@@ -29,7 +29,10 @@ public class AlphabetController
     @GetMapping ("/introduce/{a}/{l}")
     public APIResponse<Twin<UString>> getIntroduce(@PathVariable Alphabet a, @PathVariable Language l)
     {
-        return APIResponse.success(Twin.of(a.getName().get(l), ScTcText.get(m.getIntroduce(a.getCode()), l)));
+        String customTitle = m.getCustomTitle(a.getCode());
+        var title = customTitle == null ? a.getName().get(l) : ScTcText.get(customTitle, l);
+        String introduce = m.getIntroduce(a.getCode());
+        return APIResponse.success(Twin.of(title, ScTcText.get(introduce == null ? "" : introduce, l)));
     }
 
     @GetMapping ("/table/new/{a}/{l}")
