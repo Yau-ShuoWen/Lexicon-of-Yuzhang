@@ -46,10 +46,12 @@ public class AlphabetController
 
     @GetMapping ("/transfer/{alphabet}/{l}")
     public APIResponse<String> transfer(@PathVariable Alphabet alphabet, @PathVariable Language l,
-                           @RequestParam String funName, @RequestParam String s
+                           @RequestParam String funName, @RequestParam String s,
+                           @RequestParam(defaultValue = "false") boolean tone,
+                           @RequestParam(defaultValue = "true") boolean segment
     )
     {
-        return APIResponse.success(AlphabetTransfer.format(alphabet, l, funName, s));
+        return APIResponse.success(AlphabetTransfer.format(alphabet, l, funName, s, tone, segment));
     }
 
     @GetMapping ("/catalog/{l}")

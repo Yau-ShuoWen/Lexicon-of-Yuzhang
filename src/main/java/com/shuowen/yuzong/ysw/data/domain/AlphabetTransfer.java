@@ -10,14 +10,24 @@ import com.shuowen.yuzong.ysw.linguistic.JianTuan;
 import com.shuowen.yuzong.ysw.linguistic.JapanScheme;
 import com.shuowen.yuzong.ysw.linguistic.MdrPYSceme;
 import com.shuowen.yuzong.ysw.linguistic.Romatzyh;
+import com.shuowen.yuzong.ysw.linguistic.ConfigurableMandarinTransfer;
 
 /**
  * 各种转写的控制类
+ * 基于拉丁字母的拼音转写统一返回 [拼音] 富文本格式，由前端负责渲染。
  */
 public class AlphabetTransfer
 {
     public static String format(Alphabet a, Language l, String funName, String s)
     {
+        return format(a, l, funName, s, false, true);
+    }
+
+    public static String format(Alphabet a, Language l, String funName, String s, boolean tone, boolean segment)
+    {
+        if (a == Alphabet.PascalPinyin)
+            return ConfigurableMandarinTransfer.format(s, tone, segment);
+
         s = ScTcText.get(s, Language.SC).toString(); // 对繁体的支持不太好，会出现厦sha门这样的错误
         switch (a)
         {

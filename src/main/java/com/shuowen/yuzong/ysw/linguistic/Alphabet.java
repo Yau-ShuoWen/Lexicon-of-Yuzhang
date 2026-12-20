@@ -38,6 +38,8 @@ public enum Alphabet
     HanEFEO("法國遠東學院拼音", "han-efeo", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
     HanGerman("德國式拼音", "han-german", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
 
+    PascalPinyin("帕斯卡拼音", "pascal-pinyin", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
+
     HanRussia("漢語西里爾轉寫（俄羅斯方案）", "han-russia", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
 //    HanRussiaNew("漢語西里爾轉寫（俄羅斯新版）", "han-russia-new", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
 //    HanUkraine("漢語西里爾轉寫（烏克蘭方案）", "han-ukraine", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
