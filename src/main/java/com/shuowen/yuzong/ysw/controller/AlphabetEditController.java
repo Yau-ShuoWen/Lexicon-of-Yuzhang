@@ -30,7 +30,7 @@ public class AlphabetEditController
         this.json = json;
     }
 
-    public record EditData(String title, String introduce, JsonNode table) {}
+    public record EditData(String title, String example, String introduce, JsonNode table) {}
 
     @GetMapping("/{code}")
     public APIResponse<EditData> load(@PathVariable Alphabet code,
@@ -40,11 +40,12 @@ public class AlphabetEditController
         requireEntry(code);
         String title = mapper.getCustomTitle(code.getCode());
         if (title == null) title = code.getName().getTc().toString();
+        String example = mapper.getCatalogExample(code.getCode());
         String introduce = mapper.getIntroduce(code.getCode());
         String table = mapper.getPinyinTable(code.getCode());
         try
         {
-            return APIResponse.success(new EditData(title, introduce == null ? "" : introduce,
+            return APIResponse.success(new EditData(title, example == null ? "" : example, introduce == null ? "" : introduce,
                     table == null || table.isBlank() ? json.createArrayNode() : json.readTree(table)));
         }
         catch (Exception e)
@@ -67,7 +68,8 @@ public class AlphabetEditController
             mapper.insertContent(code.getCode(), data.introduce(), data.table().toString());
         else
             mapper.updateContent(code.getCode(), data.introduce(), data.table().toString());
-        mapper.updateTitle(code.getCode(), data.title().trim());
+        String example = data.example() == null ? mapper.getCatalogExample(code.getCode()) : data.example();
+        mapper.updateCatalogEntry(code.getCode(), data.title().trim(), example == null ? "" : example);
         return APIResponse.success();
     }
 

@@ -23,6 +23,14 @@ public interface AlphabetMapper
             """)
     String getCustomTitle(String code);
 
+    @Select("""
+            SELECT JSON_UNQUOTE(JSON_EXTRACT(pinyin_table,
+                CONCAT(SUBSTRING_INDEX(JSON_UNQUOTE(JSON_SEARCH(pinyin_table, 'one', #{code},
+                    NULL, '$[*].right[*].url')), '.url', 1), '.example')))
+            FROM NC.ysw_alphabet WHERE name = 'alphabet-catalog'
+            """)
+    String getCatalogExample(String code);
+
     @Select("SELECT COUNT(*) FROM NC.ysw_alphabet WHERE name = #{code}")
     int countByCode(String code);
 
@@ -43,11 +51,14 @@ public interface AlphabetMapper
                 CONCAT(SUBSTRING_INDEX(JSON_UNQUOTE(JSON_SEARCH(pinyin_table, 'one', #{code},
                     NULL, '$[*].right[*].url')), '.url', 1), '.name'), #{title},
                 CONCAT(SUBSTRING_INDEX(JSON_UNQUOTE(JSON_SEARCH(pinyin_table, 'one', #{code},
-                    NULL, '$[*].right[*].url')), '.url', 1), '.title'), #{title})
+                    NULL, '$[*].right[*].url')), '.url', 1), '.title'), #{title},
+                CONCAT(SUBSTRING_INDEX(JSON_UNQUOTE(JSON_SEARCH(pinyin_table, 'one', #{code},
+                    NULL, '$[*].right[*].url')), '.url', 1), '.example'), #{example})
             WHERE name = 'alphabet-catalog'
               AND JSON_SEARCH(pinyin_table, 'one', #{code}, NULL, '$[*].right[*].url') IS NOT NULL
             """)
-    int updateTitle(@Param("code") String code, @Param("title") String title);
+    int updateCatalogEntry(@Param("code") String code, @Param("title") String title,
+                           @Param("example") String example);
 
     @Select("""
             SELECT COUNT(*) FROM NC.ysw_alphabet WHERE name = 'alphabet-catalog'
