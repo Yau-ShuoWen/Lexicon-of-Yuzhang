@@ -105,7 +105,7 @@ public class RichTextTable
     {
         String marker = switch (column.width())
         {
-            case NORMAL -> "";
+            case NORMAL -> "+";
             case NOWRAP -> "!";
             case LONG -> "*";
         };
