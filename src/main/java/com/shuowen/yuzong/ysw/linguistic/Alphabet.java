@@ -34,8 +34,11 @@ public enum Alphabet
     TYPinyin("通用拼音", "typinyin", Type.HanYu, true, List.of("文字標註讀音|format")),
 
     // 汉语标注方案：外國
-    HanYale("漢語耶魯拼音", "han-yale", Type.HanYu, true, List.of()),
-    HanEFEO("法國遠東學院拼音", "han-efeo", Type.HanYu, true, List.of()),
+    HanYale("漢語耶魯拼音", "han-yale", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
+    HanEFEO("法國遠東學院拼音", "han-efeo", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
+    HanGerman("德國式拼音", "han-german", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
+
+    PascalPinyin("帕斯卡拼音", "pascal-pinyin", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
 
     HanRussia("漢語西里爾轉寫（俄羅斯方案）", "han-russia", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
 //    HanRussiaNew("漢語西里爾轉寫（俄羅斯新版）", "han-russia-new", Type.HanYu, true, List.of("漢語文本→轉寫|format")),

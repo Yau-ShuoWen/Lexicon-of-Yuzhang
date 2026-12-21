@@ -60,8 +60,6 @@ public class PinyinDocumentService
             throw new IllegalArgumentException("拼音表格式不正确");
         if (!document.path("unplaced").isArray())
             throw new IllegalArgumentException("未归类子项格式不正确");
-        if (!document.path("noteLabels").isArray())
-            throw new IllegalArgumentException("解释名称格式不正确");
         if (document.has("faq") && !document.path("faq").isArray())
             throw new IllegalArgumentException("问答格式不正确");
         Set<String> itemKeys = new HashSet<>();
@@ -73,11 +71,6 @@ public class PinyinDocumentService
             requireId(entry, ids);
             validatePair(entry.path("question"), "问答题目");
             validatePair(entry.path("answer"), "问答解答");
-        }
-        for (JsonNode label : document.path("noteLabels"))
-        {
-            JsonNode text = label.path("text");
-            validatePair(text, "解释名称");
         }
         for (JsonNode section : document.path("sections"))
         {
@@ -103,6 +96,7 @@ public class PinyinDocumentService
                         if (key.isEmpty() || !itemKeys.add(key)) throw new IllegalArgumentException("拼音格子的 key 为空或重复：" + key);
                         if (item.path("standard").asText("").isBlank())
                             throw new IllegalArgumentException("拼音格子的显示内容不能为空：" + key);
+                        if (item.has("description")) validatePair(item.path("description"), "格子“" + item.path("standard").asText() + "”的说明");
                         if (!item.path("children").isArray()) throw new IllegalArgumentException("子项格式不正确");
                         for (JsonNode child : item.path("children"))
                         {
@@ -118,9 +112,8 @@ public class PinyinDocumentService
                             {
                                 noteIndex++;
                                 requireId(note, ids);
-                                if (!note.path("label").isObject() || !note.path("value").isObject())
-                                    throw new IllegalArgumentException("解释项缺少名称或内容");
-                                validatePair(note.path("label"), "子项“" + child.path("title").asText(childKey) + "”的第 " + noteIndex + " 行解释名称");
+                                if (!note.path("value").isObject())
+                                    throw new IllegalArgumentException("解释项缺少内容");
                                 validatePair(note.path("value"), "子项“" + child.path("title").asText(childKey) + "”的第 " + noteIndex + " 行解释内容");
                             }
                         }
@@ -141,9 +134,8 @@ public class PinyinDocumentService
             {
                 noteIndex++;
                 requireId(note, ids);
-                if (!note.path("label").isObject() || !note.path("value").isObject())
+                if (!note.path("value").isObject())
                     throw new IllegalArgumentException("未归类子项解释缺少名称或内容：" + key);
-                validatePair(note.path("label"), "未归类子项“" + child.path("title").asText(key) + "”的第 " + noteIndex + " 行解释名称");
                 validatePair(note.path("value"), "未归类子项“" + child.path("title").asText(key) + "”的第 " + noteIndex + " 行解释内容");
             }
         }

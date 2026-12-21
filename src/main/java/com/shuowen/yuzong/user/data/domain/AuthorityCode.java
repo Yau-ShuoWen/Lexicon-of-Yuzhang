@@ -11,6 +11,7 @@ public final class AuthorityCode
     public static final String DIARY_READ_PROTECTED = Authority.DIARY_READ_PROTECTED.code();
     public static final String DIARY_READ_PRIVATE = Authority.DIARY_READ_PRIVATE.code();
     public static final String DIARY_EDIT = Authority.DIARY_EDIT.code();
+    public static final String ALPHABET_EDIT = Authority.ALPHABET_EDIT.code();
 
     public static final String DEV_ACCESS = Authority.DEV_ACCESS.code();
     public static final String DICT_EDIT_VIEW = Authority.DICT_EDIT_VIEW.code();

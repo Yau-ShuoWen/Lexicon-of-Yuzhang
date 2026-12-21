@@ -1,6 +1,7 @@
 package com.shuowen.yuzong.ysw.linguistic;
 
 import com.shuowen.yuzong.linguistics.Mandarin.HanPinyin;
+import com.shuowen.yuzong.linguistics.Mandarin.HanLPinyinTool;
 import com.shuowen.yuzong.util.text.RichTextTable;
 import com.shuowen.yuzong.util.text.Translate;
 
@@ -257,7 +258,7 @@ public class JianTuan
     {
         try
         {
-            return HanPinyin.toPinyinList(ch);
+            return HanLPinyinTool.toPinyinList(ch);
         }
         catch (RuntimeException ignored)
         {

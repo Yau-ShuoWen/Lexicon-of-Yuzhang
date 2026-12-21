@@ -8,6 +8,7 @@ import com.shuowen.yuzong.dict.hanzi.mapper.PronunMapper;
 import com.shuowen.yuzong.dict.hanzi.model.HanziEntity;
 import com.shuowen.yuzong.dict.hanzi.model.MdrChar;
 import com.shuowen.yuzong.linguistics.Mandarin.HanPinyin;
+import com.shuowen.yuzong.linguistics.Mandarin.HanLPinyinTool;
 import com.shuowen.yuzong.linguistics.pinyinv2.lac.LACPinyin;
 import com.shuowen.yuzong.linguistics.util.KeyboardPinyin;
 import com.shuowen.yuzong.util.core.Dialect;
@@ -182,7 +183,7 @@ public class ReferenceTsvAuditService
     {
         Set<String> result = new LinkedHashSet<>();
         for (String character : List.of(entity.getSc(), entity.getTc()))
-            for (HanPinyin pinyin : HanPinyin.toPinyinList(character))
+            for (HanPinyin pinyin : HanLPinyinTool.toPinyinList(character))
                 result.add(normalizeMandarin(pinyin.getSyll() + pinyin.getTone()));
         return result;
     }

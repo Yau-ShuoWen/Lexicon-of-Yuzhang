@@ -1,6 +1,7 @@
 package com.shuowen.yuzong.reference.tsv;
 
 import com.shuowen.yuzong.linguistics.Mandarin.HanPinyin;
+import com.shuowen.yuzong.linguistics.Mandarin.HanLPinyinTool;
 import com.shuowen.yuzong.linguistics.pinyinv2.lac.LACPinyin;
 import com.shuowen.yuzong.linguistics.util.KeyboardPinyin;
 import com.shuowen.yuzong.util.text.ScTcCharacterConverter;
@@ -122,7 +123,7 @@ public class ReferenceTsvClassificationService
         forms.traditional().forEach(ch -> shapes.add(ch.toString()));
         Set<String> readings = new java.util.TreeSet<>();
         for (String shape : shapes)
-            for (HanPinyin pronunciation : HanPinyin.toPinyinList(shape))
+            for (HanPinyin pronunciation : HanLPinyinTool.toPinyinList(shape))
                 readings.add(pronunciation.getSyll() + pronunciation.getTone());
         return List.copyOf(readings);
     }
