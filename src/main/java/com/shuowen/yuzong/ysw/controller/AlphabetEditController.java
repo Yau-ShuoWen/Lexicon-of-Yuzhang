@@ -41,6 +41,7 @@ public class AlphabetEditController
         String title = mapper.getCustomTitle(code.getCode());
         if (title == null) title = code.getName().getTc().toString();
         String example = mapper.getCatalogExample(code.getCode());
+        if (example == null && code == Alphabet.NationalBraille) example = "⠃⠮⠄⠛⠡⠁";
         String introduce = mapper.getIntroduce(code.getCode());
         String table = mapper.getPinyinTable(code.getCode());
         try
@@ -69,6 +70,12 @@ public class AlphabetEditController
         else
             mapper.updateContent(code.getCode(), data.introduce(), data.table().toString());
         String example = data.example() == null ? mapper.getCatalogExample(code.getCode()) : data.example();
+        if (code == Alphabet.NationalBraille && mapper.countCatalogEntry(code.getCode()) == 0)
+        {
+            mapper.insertNationalBrailleCatalogEntry(code.getCode(), data.title().trim(), example == null ? "" : example);
+            if (mapper.countCatalogEntry(code.getCode()) == 0)
+                throw new APIException(HTTPCode.InternalError, "盲文目录无法保存");
+        }
         mapper.updateCatalogEntry(code.getCode(), data.title().trim(), example == null ? "" : example);
         return APIResponse.success();
     }
@@ -83,7 +90,7 @@ public class AlphabetEditController
 
     private void requireEntry(Alphabet code)
     {
-        if (code == Alphabet.ScAndTc || mapper.countCatalogEntry(code.getCode()) == 0)
+        if (code == Alphabet.ScAndTc || (code != Alphabet.NationalBraille && mapper.countCatalogEntry(code.getCode()) == 0))
             throw new APIException(HTTPCode.NotFound, "字母表不存在");
     }
 

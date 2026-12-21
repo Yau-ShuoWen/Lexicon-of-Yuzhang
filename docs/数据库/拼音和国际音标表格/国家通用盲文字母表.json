@@ -1,0 +1,869 @@
+[
+  {
+    "left": {
+      "name": "聲母",
+      "code": "initial"
+    },
+    "right": [
+      [
+        [
+          {
+            "standard": "⠃",
+            "children": [
+              "b"
+            ]
+          },
+          {
+            "standard": "⠏",
+            "children": [
+              "p"
+            ]
+          },
+          {
+            "standard": "⠍",
+            "children": [
+              "m"
+            ]
+          },
+          {
+            "standard": "⠋",
+            "children": [
+              "f"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠙",
+            "children": [
+              "d"
+            ]
+          },
+          {
+            "standard": "⠞",
+            "children": [
+              "t"
+            ]
+          },
+          {
+            "standard": "⠝",
+            "children": [
+              "n"
+            ]
+          },
+          {
+            "standard": "⠇",
+            "children": [
+              "l"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠛",
+            "children": [
+              "g"
+            ]
+          },
+          {
+            "standard": "⠅",
+            "children": [
+              "k"
+            ]
+          },
+          {
+            "standard": "⠓",
+            "children": [
+              "h"
+            ]
+          },
+          "-"
+        ],
+        [
+          {
+            "standard": "⠛",
+            "children": [
+              "j"
+            ]
+          },
+          {
+            "standard": "⠅",
+            "children": [
+              "q"
+            ]
+          },
+          {
+            "standard": "⠓",
+            "children": [
+              "x"
+            ]
+          },
+          "-"
+        ],
+        [
+          {
+            "standard": "⠌",
+            "children": [
+              "zh"
+            ]
+          },
+          {
+            "standard": "⠟",
+            "children": [
+              "ch"
+            ]
+          },
+          {
+            "standard": "⠱",
+            "children": [
+              "sh"
+            ]
+          },
+          {
+            "standard": "⠚",
+            "children": [
+              "r"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠵",
+            "children": [
+              "z"
+            ]
+          },
+          {
+            "standard": "⠉",
+            "children": [
+              "c"
+            ]
+          },
+          {
+            "standard": "⠎",
+            "children": [
+              "s"
+            ]
+          },
+          "-"
+        ]
+      ]
+    ]
+  },
+  {
+    "left": {
+      "name": "韻母",
+      "code": "last"
+    },
+    "right": [
+      [
+        [
+          {
+            "standard": "⠔",
+            "children": [
+              "a"
+            ]
+          },
+          {
+            "standard": "⠢",
+            "children": [
+              "o"
+            ]
+          },
+          {
+            "standard": "⠢",
+            "children": [
+              "e"
+            ]
+          },
+          "-"
+        ],
+        [
+          {
+            "standard": "⠪",
+            "children": [
+              "ai"
+            ]
+          },
+          {
+            "standard": "⠮",
+            "children": [
+              "ei"
+            ]
+          },
+          {
+            "standard": "⠖",
+            "children": [
+              "ao"
+            ]
+          },
+          {
+            "standard": "⠷",
+            "children": [
+              "ou"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠧",
+            "children": [
+              "an"
+            ]
+          },
+          {
+            "standard": "⠴",
+            "children": [
+              "en"
+            ]
+          },
+          {
+            "standard": "⠦",
+            "children": [
+              "ang"
+            ]
+          },
+          {
+            "standard": "⠼",
+            "children": [
+              "eng"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠗",
+            "children": [
+              "er"
+            ]
+          },
+          "-",
+          "-",
+          "-"
+        ]
+      ],
+      [
+        [
+          {
+            "standard": "⠊",
+            "children": [
+              "i"
+            ]
+          },
+          {
+            "standard": "⠫",
+            "children": [
+              "ia"
+            ]
+          },
+          "-",
+          {
+            "standard": "⠑",
+            "children": [
+              "ie"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠜",
+            "children": [
+              "iao"
+            ]
+          },
+          {
+            "standard": "⠳",
+            "children": [
+              "iou"
+            ]
+          },
+          {
+            "standard": "⠩",
+            "children": [
+              "ian"
+            ]
+          },
+          {
+            "standard": "⠣",
+            "children": [
+              "in"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠭",
+            "children": [
+              "iang"
+            ]
+          },
+          {
+            "standard": "⠡",
+            "children": [
+              "ing"
+            ]
+          },
+          "-",
+          "-"
+        ]
+      ],
+      [
+        [
+          {
+            "standard": "⠥",
+            "children": [
+              "u"
+            ]
+          },
+          {
+            "standard": "⠿",
+            "children": [
+              "ua"
+            ]
+          },
+          {
+            "standard": "⠕",
+            "children": [
+              "uo"
+            ]
+          },
+          {
+            "standard": "⠽",
+            "children": [
+              "uai"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠺",
+            "children": [
+              "uei"
+            ]
+          },
+          {
+            "standard": "⠻",
+            "children": [
+              "uan"
+            ]
+          },
+          {
+            "standard": "⠒",
+            "children": [
+              "uen"
+            ]
+          },
+          {
+            "standard": "⠶",
+            "children": [
+              "uang"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠲",
+            "children": [
+              "ong",
+              "ueng"
+            ]
+          },
+          "-",
+          "-",
+          "-"
+        ]
+      ],
+      [
+        [
+          {
+            "standard": "⠬",
+            "children": [
+              "ü"
+            ]
+          },
+          {
+            "standard": "⠾",
+            "children": [
+              "üe"
+            ]
+          },
+          {
+            "standard": "⠯",
+            "children": [
+              "üan"
+            ]
+          },
+          {
+            "standard": "⠸",
+            "children": [
+              "ün"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠹",
+            "children": [
+              "iong"
+            ]
+          },
+          "-",
+          "-",
+          "-"
+        ]
+      ]
+    ]
+  },
+  {
+    "left": {
+      "name": "聲調",
+      "code": "tone"
+    },
+    "right": [
+      [
+        [
+          {
+            "standard": "⠁",
+            "children": [
+              "1"
+            ]
+          },
+          {
+            "standard": "⠂",
+            "children": [
+              "2"
+            ]
+          },
+          {
+            "standard": "⠄",
+            "children": [
+              "3"
+            ]
+          },
+          {
+            "standard": "⠆",
+            "children": [
+              "4"
+            ]
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "left": {
+      "name": "數字",
+      "code": "number"
+    },
+    "right": [
+      [
+        [
+          {
+            "standard": "⠼",
+            "children": [
+              "數字號"
+            ]
+          },
+          {
+            "standard": "⠚",
+            "children": [
+              "0"
+            ]
+          },
+          {
+            "standard": "⠁",
+            "children": [
+              "1"
+            ]
+          },
+          {
+            "standard": "⠃",
+            "children": [
+              "2"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠉",
+            "children": [
+              "3"
+            ]
+          },
+          {
+            "standard": "⠙",
+            "children": [
+              "4"
+            ]
+          },
+          {
+            "standard": "⠑",
+            "children": [
+              "5"
+            ]
+          },
+          {
+            "standard": "⠋",
+            "children": [
+              "6"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠛",
+            "children": [
+              "7"
+            ]
+          },
+          {
+            "standard": "⠓",
+            "children": [
+              "8"
+            ]
+          },
+          {
+            "standard": "⠊",
+            "children": [
+              "9"
+            ]
+          },
+          "-"
+        ]
+      ]
+    ]
+  },
+  {
+    "left": {
+      "name": "英文字母",
+      "code": "latin"
+    },
+    "right": [
+      [
+        [
+          {
+            "standard": "⠁",
+            "children": [
+              "a"
+            ]
+          },
+          {
+            "standard": "⠃",
+            "children": [
+              "b"
+            ]
+          },
+          {
+            "standard": "⠉",
+            "children": [
+              "c"
+            ]
+          },
+          {
+            "standard": "⠙",
+            "children": [
+              "d"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠑",
+            "children": [
+              "e"
+            ]
+          },
+          {
+            "standard": "⠋",
+            "children": [
+              "f"
+            ]
+          },
+          {
+            "standard": "⠛",
+            "children": [
+              "g"
+            ]
+          },
+          {
+            "standard": "⠓",
+            "children": [
+              "h"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠊",
+            "children": [
+              "i"
+            ]
+          },
+          {
+            "standard": "⠚",
+            "children": [
+              "j"
+            ]
+          },
+          {
+            "standard": "⠅",
+            "children": [
+              "k"
+            ]
+          },
+          {
+            "standard": "⠇",
+            "children": [
+              "l"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠍",
+            "children": [
+              "m"
+            ]
+          },
+          {
+            "standard": "⠝",
+            "children": [
+              "n"
+            ]
+          },
+          {
+            "standard": "⠕",
+            "children": [
+              "o"
+            ]
+          },
+          {
+            "standard": "⠏",
+            "children": [
+              "p"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠟",
+            "children": [
+              "q"
+            ]
+          },
+          {
+            "standard": "⠗",
+            "children": [
+              "r"
+            ]
+          },
+          {
+            "standard": "⠎",
+            "children": [
+              "s"
+            ]
+          },
+          {
+            "standard": "⠞",
+            "children": [
+              "t"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠥",
+            "children": [
+              "u"
+            ]
+          },
+          {
+            "standard": "⠧",
+            "children": [
+              "v"
+            ]
+          },
+          {
+            "standard": "⠺",
+            "children": [
+              "w"
+            ]
+          },
+          {
+            "standard": "⠭",
+            "children": [
+              "x"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠽",
+            "children": [
+              "y"
+            ]
+          },
+          {
+            "standard": "⠵",
+            "children": [
+              "z"
+            ]
+          },
+          {
+            "standard": "⠰",
+            "children": [
+              "小寫字母號"
+            ]
+          },
+          {
+            "standard": "⠠",
+            "children": [
+              "大寫字母號"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠠⠠",
+            "children": [
+              "連續大寫字母號"
+            ]
+          },
+          "-",
+          "-",
+          "-"
+        ]
+      ]
+    ]
+  },
+  {
+    "left": {
+      "name": "標點符號",
+      "code": "punctuation"
+    },
+    "right": [
+      [
+        [
+          {
+            "standard": "⠐",
+            "children": [
+              "，"
+            ]
+          },
+          {
+            "standard": "⠰",
+            "children": [
+              "；"
+            ]
+          },
+          {
+            "standard": "⠤",
+            "children": [
+              "："
+            ]
+          },
+          {
+            "standard": "⠈",
+            "children": [
+              "、"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠤",
+            "children": [
+              "-"
+            ]
+          },
+          {
+            "standard": "⠐⠆",
+            "children": [
+              "。"
+            ]
+          },
+          {
+            "standard": "⠰⠂",
+            "children": [
+              "！"
+            ]
+          },
+          {
+            "standard": "⠐⠄",
+            "children": [
+              "？"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠠⠄",
+            "children": [
+              "·"
+            ]
+          },
+          {
+            "standard": "⠠⠤",
+            "children": [
+              "——"
+            ]
+          },
+          {
+            "standard": "⠘",
+            "children": [
+              "“"
+            ]
+          },
+          {
+            "standard": "⠘",
+            "children": [
+              "”"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠘⠘",
+            "children": [
+              "‘"
+            ]
+          },
+          {
+            "standard": "⠘⠘",
+            "children": [
+              "’"
+            ]
+          },
+          {
+            "standard": "⠰⠄",
+            "children": [
+              "（"
+            ]
+          },
+          {
+            "standard": "⠠⠆",
+            "children": [
+              "）"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠰⠆",
+            "children": [
+              "［"
+            ]
+          },
+          {
+            "standard": "⠰⠆",
+            "children": [
+              "］"
+            ]
+          },
+          "-",
+          "-"
+        ]
+      ]
+    ]
+  }
+]

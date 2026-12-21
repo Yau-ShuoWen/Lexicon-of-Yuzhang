@@ -23,6 +23,8 @@ public enum Alphabet
     PinYin("漢語拼音", "pinyin", Type.HanYu, true, List.of("文字標註讀音|format")),
     BoPoMoFo("注音符號", "bopomofo", Type.HanYu, false, List.of("文字標註讀音|format")),
 
+    NationalBraille("國家通用盲文", "national-braille", Type.HanYu, false, List.of("漢語文本→轉寫|format")),
+
     // 汉语标注方案：历史
     Romatzyh("國語羅馬字", "romatzyh", Type.HanYu, true, List.of("漢語文本→轉寫|format")),
     Wade("威妥瑪拼音", "wade", Type.HanYu, true, List.of("漢語文本→轉寫|format")),

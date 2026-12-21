@@ -51,10 +51,11 @@ public class AlphabetController
     public APIResponse<String> transfer(@PathVariable Alphabet alphabet, @PathVariable Language l,
                            @RequestParam String funName, @RequestParam String s,
                            @RequestParam(defaultValue = "false") boolean tone,
-                           @RequestParam(defaultValue = "true") boolean segment
+                           @RequestParam(defaultValue = "true") boolean segment,
+                           @RequestParam(defaultValue = "false") boolean omitTone
     )
     {
-        return APIResponse.success(AlphabetTransfer.format(alphabet, l, funName, s, tone, segment));
+        return APIResponse.success(AlphabetTransfer.format(alphabet, l, funName, s, tone, segment, omitTone));
     }
 
     @GetMapping ("/catalog/{l}")
@@ -62,6 +63,18 @@ public class AlphabetController
     {
         List<Pair<String, List<Map<String, String>>>> list =
                 JsonTool.readJson(m.getPinyinTable("alphabet-catalog"), new TypeReference<>() {});
+
+        var braille = Alphabet.NationalBraille;
+        if (list.stream().noneMatch(group -> group.getRight().stream()
+                .anyMatch(item -> braille.getCode().equals(item.get("url")))))
+        {
+            list.stream().filter(group -> group.getRight().stream()
+                    .anyMatch(item -> Alphabet.PinYin.getCode().equals(item.get("url"))))
+                    .findFirst().ifPresent(group -> group.getRight().add(Map.of(
+                            "name", braille.getName().getTc().toString(),
+                            "example", "⠃⠮⠄⠛⠡⠁",
+                            "url", braille.getCode())));
+        }
 
         return APIResponse.success(ListTool.mapping(list, i ->
         {

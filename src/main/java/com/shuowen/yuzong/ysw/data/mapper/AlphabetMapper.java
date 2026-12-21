@@ -60,6 +60,19 @@ public interface AlphabetMapper
     int updateCatalogEntry(@Param("code") String code, @Param("title") String title,
                            @Param("example") String example);
 
+    @Update("""
+            UPDATE NC.ysw_alphabet
+            SET pinyin_table = JSON_ARRAY_APPEND(pinyin_table,
+                CONCAT(SUBSTRING_INDEX(JSON_UNQUOTE(JSON_SEARCH(pinyin_table, 'one', 'pinyin',
+                    NULL, '$[*].right[*].url')), '.right', 1), '.right'),
+                JSON_OBJECT('url', #{code}, 'name', #{title}, 'title', #{title}, 'example', #{example}))
+            WHERE name = 'alphabet-catalog'
+              AND JSON_SEARCH(pinyin_table, 'one', 'pinyin', NULL, '$[*].right[*].url') IS NOT NULL
+              AND JSON_SEARCH(pinyin_table, 'one', #{code}, NULL, '$[*].right[*].url') IS NULL
+            """)
+    int insertNationalBrailleCatalogEntry(@Param("code") String code, @Param("title") String title,
+                                          @Param("example") String example);
+
     @Select("""
             SELECT COUNT(*) FROM NC.ysw_alphabet WHERE name = 'alphabet-catalog'
               AND JSON_SEARCH(pinyin_table, 'one', #{code}, NULL, '$[*].right[*].url') IS NOT NULL

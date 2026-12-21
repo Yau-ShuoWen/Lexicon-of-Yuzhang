@@ -11,6 +11,7 @@ import com.shuowen.yuzong.ysw.linguistic.JapanScheme;
 import com.shuowen.yuzong.ysw.linguistic.MdrPYSceme;
 import com.shuowen.yuzong.ysw.linguistic.Romatzyh;
 import com.shuowen.yuzong.ysw.linguistic.ConfigurableMandarinTransfer;
+import com.shuowen.yuzong.ysw.linguistic.NationalBraille;
 
 /**
  * 各种转写的控制类
@@ -25,6 +26,13 @@ public class AlphabetTransfer
 
     public static String format(Alphabet a, Language l, String funName, String s, boolean tone, boolean segment)
     {
+        return format(a, l, funName, s, tone, segment, false);
+    }
+
+    public static String format(Alphabet a, Language l, String funName, String s, boolean tone, boolean segment, boolean omitTone)
+    {
+        if (a == Alphabet.NationalBraille)
+            return NationalBraille.format(s, tone, omitTone, segment);
         if (a == Alphabet.PascalPinyin)
             return ConfigurableMandarinTransfer.format(s, tone, segment);
 
