@@ -738,6 +738,58 @@
   },
   {
     "left": {
+      "name": "定字簡寫",
+      "code": "contraction"
+    },
+    "right": [
+      [
+        [
+          {
+            "standard": "⠙",
+            "children": [
+              "的"
+            ]
+          },
+          {
+            "standard": "⠍",
+            "children": [
+              "么"
+            ]
+          },
+          {
+            "standard": "⠝",
+            "children": [
+              "你"
+            ]
+          },
+          {
+            "standard": "⠞",
+            "children": [
+              "他"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠞⠁",
+            "children": [
+              "她"
+            ]
+          },
+          {
+            "standard": "⠈⠞",
+            "children": [
+              "它"
+            ]
+          },
+          "-",
+          "-"
+        ]
+      ]
+    ]
+  },
+  {
+    "left": {
       "name": "標點符號",
       "code": "punctuation"
     },
@@ -860,8 +912,70 @@
               "］"
             ]
           },
-          "-",
-          "-"
+          {
+            "standard": "⠐⠐⠐",
+            "children": [
+              "……"
+            ]
+          },
+          {
+            "standard": "⠐⠤",
+            "children": [
+              "《"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠤⠂",
+            "children": [
+              "》"
+            ]
+          },
+          {
+            "standard": "⠐⠄",
+            "children": [
+              "〈"
+            ]
+          },
+          {
+            "standard": "⠠⠂",
+            "children": [
+              "〉"
+            ]
+          },
+          {
+            "standard": "⠶⠔",
+            "children": [
+              "*"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "⠤",
+            "children": [
+              "換行連寫號"
+            ]
+          },
+          {
+            "standard": "⠐",
+            "children": [
+              "著重號"
+            ]
+          },
+          {
+            "standard": "⠨",
+            "children": [
+              "希臘大寫號"
+            ]
+          },
+          {
+            "standard": "⠈",
+            "children": [
+              "希臘小寫號"
+            ]
+          }
         ]
       ]
     ]

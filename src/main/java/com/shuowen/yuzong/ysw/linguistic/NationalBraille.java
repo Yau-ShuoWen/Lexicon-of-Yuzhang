@@ -88,7 +88,7 @@ public final class NationalBraille
     private static final String LETTER_CELLS = "⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚⠅⠇⠍⠝⠕⠏⠟⠗⠎⠞⠥⠧⠺⠭⠽⠵";
     private static final String[] TONES = {"", "⠁", "⠂", "⠄", "⠆"};
     private static final Set<String> SECOND_OMISSION = Set.of("p", "m", "t", "n", "h", "q", "ch", "r", "c");
-    private static final Set<String> FOURTH_EXCEPTIONS = Set.of("le", "zi", "yi", "er", "wo", "ye", "you");
+    private static final Set<String> FOURTH_EXCEPTIONS = Set.of("le", "zi", "yi", "er", "wo", "ye", "you", "e");
     private static final Map<String, String> PUNCTUATION = Map.ofEntries(
             Map.entry("，", "⠐"),
             Map.entry("；", "⠰"),
@@ -107,7 +107,26 @@ public final class NationalBraille
             Map.entry("（", "⠰⠄"),
             Map.entry("）", "⠠⠆"),
             Map.entry("［", "⠰⠆"),
-            Map.entry("］", "⠰⠆"));
+            Map.entry("］", "⠰⠆"),
+            Map.entry("……", "⠐⠐⠐"),
+            Map.entry("《", "⠐⠤"),
+            Map.entry("》", "⠤⠂"),
+            Map.entry("〈", "⠐⠄"),
+            Map.entry("〉", "⠠⠂"),
+            Map.entry("•", "⠠⠄"),
+            Map.entry("*", "⠶⠔"),
+            Map.entry("—", "⠠⠤"),
+            Map.entry("…", "⠐⠐⠐"),
+            Map.entry(",", "⠐"),
+            Map.entry(";", "⠰"),
+            Map.entry(":", "⠤"),
+            Map.entry(".", "⠐⠆"),
+            Map.entry("!", "⠰⠂"),
+            Map.entry("?", "⠐⠄"),
+            Map.entry("(", "⠰⠄"),
+            Map.entry(")", "⠠⠆"),
+            Map.entry("[", "⠰⠆"),
+            Map.entry("]", "⠰⠆"));
 
     public static String format(HanPinyin pinyin, boolean tone, boolean omitTone)
     {
@@ -127,6 +146,14 @@ public final class NationalBraille
 
     private static boolean shouldOmit(String initial, String syllable, int tone)
     {
+        if (initial.isEmpty())
+        {
+            if (syllable.equals("o")) return true;
+            if (syllable.equals("yi")) return tone == 1;
+            if (syllable.equals("er")) return tone == 2;
+            if (syllable.equals("wo") || syllable.equals("ye") || syllable.equals("you")) return tone == 3;
+            if (syllable.equals("e")) return false;
+        }
         return switch (tone)
         {
             case 1 -> initial.equals("f");
@@ -150,8 +177,31 @@ public final class NationalBraille
                 int start = text.indexOf(term.word, offset);
                 if (start < 0) continue;
                 boundaries.add(start);
+                // HanLP 明确识别为前、后缀时依照分词连写规则合并。
+                if (term.word.length() == 1 && term.nature != null)
+                {
+                    if ("k".equals(term.nature.toString()) && start > 0
+                            && Character.UnicodeScript.of(text.charAt(start - 1)) == Character.UnicodeScript.HAN)
+                        boundaries.remove(start);
+                }
                 offset = start + term.word.length();
             }
+            // 单音节重叠词连写，避免分词工具将后一字误并入其他词。
+            for (int i = 1; i < text.length(); i++)
+            {
+                if (text.charAt(i) == text.charAt(i - 1)
+                        && Character.UnicodeScript.of(text.charAt(i)) == Character.UnicodeScript.HAN
+                        && boundaries.contains(i))
+                {
+                    boundaries.remove(i);
+                    if (i + 1 < text.length() && text.charAt(i + 1) != text.charAt(i))
+                        boundaries.add(i + 1);
+                }
+            }
+            // 能愿动词与后续介词“以”分写。
+            for (int i = 1; i < text.length(); i++)
+                if (text.charAt(i) == '以' && "应须可该能".indexOf(text.charAt(i - 1)) >= 0)
+                    boundaries.add(i);
         }
 
         String source = input.length() == text.length() ? input : text;
@@ -162,6 +212,20 @@ public final class NationalBraille
         for (int i = 0; i < text.length(); i++)
         {
             char character = source.charAt(i);
+            if (character >= '①' && character <= '⑳')
+            {
+                int circled = character - '①' + 1;
+                output.append(NUMBER_SIGN);
+                for (char c : Integer.toString(circled).toCharArray())
+                {
+                    int dots = DIGIT_CELLS.charAt(c - '0') - 0x2800;
+                    output.append((char) (0x2800 + (dots << 1)));
+                }
+                numberMode = false;
+                letterMode = false;
+                previousPinyin = false;
+                continue;
+            }
             int digit = arabicDigit(character);
             if (digit >= 0)
             {
@@ -193,7 +257,25 @@ public final class NationalBraille
             var reading = readings.get(i);
             if (!reading.isEmpty())
             {
-                String written = format(reading.getValue(), tone, omitTone);
+                HanPinyin syllable = reading.getValue();
+                boolean nextZeroInitial = i + 1 < readings.size() && !boundaries.contains(i + 1)
+                        && !readings.get(i + 1).isEmpty()
+                        && readings.get(i + 1).getValue().getShengmu() == HanPinyin.ShengMu.$;
+                boolean retainTone = nextZeroInitial && syllable.getJiemu() == HanPinyin.JieMu.$
+                        && syllable.getYunmu() == HanPinyin.YunMu.$;
+                String written = format(syllable, tone, omitTone && !retainTone);
+                if (tone && omitTone && !nextZeroInitial)
+                {
+                    if (text.charAt(i) == '的' && syllable.getTone() == 0) written = "⠙";
+                    else if ((text.charAt(i) == '么' || character == '麼') && syllable.getTone() == 0) written = "⠍";
+                    else if (character == '你') written = "⠝";
+                    else if (character == '他') written = "⠞";
+                    else if (character == '她') written = "⠞⠁";
+                    else if (character == '它') written = "⠈⠞";
+                }
+                if (tone && omitTone && (character == '再' || character == '问' || character == '問'
+                        || (character == '道' && i > 0 && text.charAt(i - 1) == '地' && syllable.getTone() == 4)))
+                    written = format(syllable, true, false);
                 // 即便关闭分词，数字后仍须隔开可能被读作数字的汉语盲文。
                 if (letterMode || (numberMode && DIGIT_CELLS.indexOf(written.charAt(0)) >= 0)
                         || ((previousPinyin || numberMode) && boundaries.contains(i)))
@@ -206,9 +288,10 @@ public final class NationalBraille
             }
 
             String symbol = String.valueOf(character);
-            if (symbol.equals("—") && i + 1 < source.length() && source.charAt(i + 1) == '—')
+            if ((character == '—' || character == '…') && i + 1 < source.length()
+                    && source.charAt(i + 1) == character)
             {
-                symbol = "——";
+                symbol += character;
                 i++;
             }
             String written = PUNCTUATION.getOrDefault(symbol, symbol.equals(" ") ? "⠀" : symbol);
