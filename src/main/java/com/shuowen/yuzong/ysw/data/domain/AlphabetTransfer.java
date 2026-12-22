@@ -31,6 +31,8 @@ public class AlphabetTransfer
 
     public static String format(Alphabet a, Language l, String funName, String s, boolean tone, boolean segment, boolean omitTone)
     {
+        if (a == Alphabet.Bagua)
+            return com.shuowen.yuzong.ysw.linguistic.Bagua.format(funName, s);
         if (a == Alphabet.NationalBraille)
             return NationalBraille.format(s, tone, omitTone, segment);
         if (a == Alphabet.PascalPinyin)

@@ -1,0 +1,582 @@
+[
+  {
+    "right": [
+      [
+        [
+          {
+            "standard": "☯",
+            "children": [
+              "太極"
+            ]
+          }
+        ]
+      ]
+    ],
+    "left": {
+      "name": "太極",
+      "code": "taiji"
+    }
+  },
+  {
+    "right": [
+      [
+        [
+          {
+            "standard": "⚋",
+            "children": [
+              "陰"
+            ]
+          },
+          {
+            "standard": "⚊",
+            "children": [
+              "陽"
+            ]
+          }
+        ]
+      ]
+    ],
+    "left": {
+      "name": "兩儀",
+      "code": "liangyi"
+    }
+  },
+  {
+    "right": [
+      [
+        [
+          {
+            "standard": "⚏",
+            "children": [
+              "太陰"
+            ]
+          },
+          {
+            "standard": "⚎",
+            "children": [
+              "少陽"
+            ]
+          },
+          {
+            "standard": "⚍",
+            "children": [
+              "少陰"
+            ]
+          },
+          {
+            "standard": "⚌",
+            "children": [
+              "太陽"
+            ]
+          }
+        ]
+      ]
+    ],
+    "left": {
+      "name": "四象",
+      "code": "sixiang"
+    }
+  },
+  {
+    "right": [
+      [
+        [
+          {
+            "standard": "☷",
+            "children": [
+              "坤"
+            ]
+          },
+          {
+            "standard": "☳",
+            "children": [
+              "震"
+            ]
+          },
+          {
+            "standard": "☵",
+            "children": [
+              "坎"
+            ]
+          },
+          {
+            "standard": "☱",
+            "children": [
+              "兌"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "☶",
+            "children": [
+              "艮"
+            ]
+          },
+          {
+            "standard": "☲",
+            "children": [
+              "離"
+            ]
+          },
+          {
+            "standard": "☴",
+            "children": [
+              "巽"
+            ]
+          },
+          {
+            "standard": "☰",
+            "children": [
+              "乾"
+            ]
+          }
+        ]
+      ]
+    ],
+    "left": {
+      "name": "八卦",
+      "code": "bagua"
+    }
+  },
+  {
+    "right": [
+      [
+        [
+          {
+            "standard": "䷁",
+            "children": [
+              "坤"
+            ]
+          },
+          {
+            "standard": "䷗",
+            "children": [
+              "復"
+            ]
+          },
+          {
+            "standard": "䷆",
+            "children": [
+              "師"
+            ]
+          },
+          {
+            "standard": "䷒",
+            "children": [
+              "臨"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "䷎",
+            "children": [
+              "謙"
+            ]
+          },
+          {
+            "standard": "䷣",
+            "children": [
+              "明夷"
+            ]
+          },
+          {
+            "standard": "䷭",
+            "children": [
+              "升"
+            ]
+          },
+          {
+            "standard": "䷊",
+            "children": [
+              "泰"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "standard": "䷏",
+            "children": [
+              "豫"
+            ]
+          },
+          {
+            "standard": "䷲",
+            "children": [
+              "震"
+            ]
+          },
+          {
+            "standard": "䷧",
+            "children": [
+              "解"
+            ]
+          },
+          {
+            "standard": "䷵",
+            "children": [
+              "歸妹"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "䷽",
+            "children": [
+              "小過"
+            ]
+          },
+          {
+            "standard": "䷶",
+            "children": [
+              "豐"
+            ]
+          },
+          {
+            "standard": "䷟",
+            "children": [
+              "恆"
+            ]
+          },
+          {
+            "standard": "䷡",
+            "children": [
+              "大壯"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "standard": "䷇",
+            "children": [
+              "比"
+            ]
+          },
+          {
+            "standard": "䷂",
+            "children": [
+              "屯"
+            ]
+          },
+          {
+            "standard": "䷜",
+            "children": [
+              "坎"
+            ]
+          },
+          {
+            "standard": "䷻",
+            "children": [
+              "節"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "䷦",
+            "children": [
+              "蹇"
+            ]
+          },
+          {
+            "standard": "䷾",
+            "children": [
+              "既濟"
+            ]
+          },
+          {
+            "standard": "䷯",
+            "children": [
+              "井"
+            ]
+          },
+          {
+            "standard": "䷄",
+            "children": [
+              "需"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "standard": "䷬",
+            "children": [
+              "萃"
+            ]
+          },
+          {
+            "standard": "䷐",
+            "children": [
+              "隨"
+            ]
+          },
+          {
+            "standard": "䷮",
+            "children": [
+              "困"
+            ]
+          },
+          {
+            "standard": "䷹",
+            "children": [
+              "兌"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "䷞",
+            "children": [
+              "咸"
+            ]
+          },
+          {
+            "standard": "䷰",
+            "children": [
+              "革"
+            ]
+          },
+          {
+            "standard": "䷛",
+            "children": [
+              "大過"
+            ]
+          },
+          {
+            "standard": "䷪",
+            "children": [
+              "夬"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "standard": "䷖",
+            "children": [
+              "剝"
+            ]
+          },
+          {
+            "standard": "䷚",
+            "children": [
+              "頤"
+            ]
+          },
+          {
+            "standard": "䷃",
+            "children": [
+              "蒙"
+            ]
+          },
+          {
+            "standard": "䷨",
+            "children": [
+              "損"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "䷳",
+            "children": [
+              "艮"
+            ]
+          },
+          {
+            "standard": "䷕",
+            "children": [
+              "賁"
+            ]
+          },
+          {
+            "standard": "䷑",
+            "children": [
+              "蠱"
+            ]
+          },
+          {
+            "standard": "䷙",
+            "children": [
+              "大畜"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "standard": "䷢",
+            "children": [
+              "晉"
+            ]
+          },
+          {
+            "standard": "䷔",
+            "children": [
+              "噬嗑"
+            ]
+          },
+          {
+            "standard": "䷿",
+            "children": [
+              "未濟"
+            ]
+          },
+          {
+            "standard": "䷥",
+            "children": [
+              "睽"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "䷷",
+            "children": [
+              "旅"
+            ]
+          },
+          {
+            "standard": "䷝",
+            "children": [
+              "離"
+            ]
+          },
+          {
+            "standard": "䷱",
+            "children": [
+              "鼎"
+            ]
+          },
+          {
+            "standard": "䷍",
+            "children": [
+              "大有"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "standard": "䷓",
+            "children": [
+              "觀"
+            ]
+          },
+          {
+            "standard": "䷩",
+            "children": [
+              "益"
+            ]
+          },
+          {
+            "standard": "䷺",
+            "children": [
+              "渙"
+            ]
+          },
+          {
+            "standard": "䷼",
+            "children": [
+              "中孚"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "䷴",
+            "children": [
+              "漸"
+            ]
+          },
+          {
+            "standard": "䷤",
+            "children": [
+              "家人"
+            ]
+          },
+          {
+            "standard": "䷸",
+            "children": [
+              "巽"
+            ]
+          },
+          {
+            "standard": "䷈",
+            "children": [
+              "小畜"
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "standard": "䷋",
+            "children": [
+              "否"
+            ]
+          },
+          {
+            "standard": "䷘",
+            "children": [
+              "無妄"
+            ]
+          },
+          {
+            "standard": "䷅",
+            "children": [
+              "訟"
+            ]
+          },
+          {
+            "standard": "䷉",
+            "children": [
+              "履"
+            ]
+          }
+        ],
+        [
+          {
+            "standard": "䷠",
+            "children": [
+              "遯"
+            ]
+          },
+          {
+            "standard": "䷌",
+            "children": [
+              "同人"
+            ]
+          },
+          {
+            "standard": "䷫",
+            "children": [
+              "姤"
+            ]
+          },
+          {
+            "standard": "䷀",
+            "children": [
+              "乾"
+            ]
+          }
+        ]
+      ]
+    ],
+    "left": {
+      "name": "六十四卦",
+      "code": "hexagram"
+    }
+  }
+]

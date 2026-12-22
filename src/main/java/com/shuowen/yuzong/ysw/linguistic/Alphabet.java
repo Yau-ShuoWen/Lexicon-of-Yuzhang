@@ -85,6 +85,8 @@ public enum Alphabet
     ITALIANO("意大利語字母", "italiano", Type.Europe, true, List.of()),
     ESPANOL("西班牙語字母", "espanol", Type.Europe, true, List.of()),
 
+    Bagua("八卦", "bagua", Type.Symbol, false, List.of("文字→卦象|encode", "卦象→文字|decode")),
+
     SuZhouCode("蘇州碼子", "suzhou-code", Type.Number, false, List.of("阿拉伯數字→蘇州碼子|encode", "蘇州碼子→阿拉伯數字|decode")),
     RomanNumber("羅馬數字", "roman-number", Type.Number, true, List.of("阿拉伯數字→羅馬數字|encode"/*, "羅馬數字→阿拉伯數字|decode"*/)),
     NumberSystem("其他進制", "number-system", Type.Number, true, List.of("十進制→其他進制|decimal", "二進制→其他進制|binary", "八進制→其他進制|octal", "十六進制→其他進制|hexadecimal")),
@@ -100,6 +102,7 @@ public enum Alphabet
 
         Europe,
         Number,
+        Symbol,
     }
 
     private final ScTcText name;
