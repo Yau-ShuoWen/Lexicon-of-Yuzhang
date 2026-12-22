@@ -89,7 +89,7 @@ public enum Alphabet
 
     SuZhouCode("蘇州碼子", "suzhou-code", Type.Number, false, List.of("阿拉伯數字→蘇州碼子|encode", "蘇州碼子→阿拉伯數字|decode")),
     RomanNumber("羅馬數字", "roman-number", Type.Number, true, List.of("阿拉伯數字→羅馬數字|encode"/*, "羅馬數字→阿拉伯數字|decode"*/)),
-    NumberSystem("其他進制", "number-system", Type.Number, true, List.of("十進制→其他進制|decimal", "二進制→其他進制|binary", "八進制→其他進制|octal", "十六進制→其他進制|hexadecimal")),
+    NumberSystem("數字進制", "number-system", Type.Number, true, List.of("十進制→其他進制|decimal", "二進制→其他進制|binary", "八進制→其他進制|octal", "十六進制→其他進制|hexadecimal")),
 
     ;
 
