@@ -4,6 +4,7 @@ import com.aliyun.oss.OSS;
 import com.aliyun.oss.model.ListObjectsRequest;
 import com.aliyun.oss.model.ObjectListing;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -30,7 +31,7 @@ import java.util.UUID;
 @Service
 public class ReferenceTsvService
 {
-    private static final String PREFIX = "reference-tsv/jingon/chars/";
+    private final String prefix;
     private static final String[] COLUMNS = {"本词", "国际音标", "方言拼音", "汉语拼音", "词汇属性",
             "对应官话词", "官话拼音", "词频", "同义词", "新旧标记"};
     private static final int MAX_BYTES = 20 * 1024 * 1024;
@@ -51,9 +52,16 @@ public class ReferenceTsvService
 
     private record CachedSource(byte[] bytes, long loadedAt) {}
 
+    @Autowired
     public ReferenceTsvService(OSS oss, ObjectMapper objectMapper,
                                @Value("${aliyun.oss.bucketName}") String bucket)
     {
+        this(oss, objectMapper, bucket, "reference-tsv/jingon/chars/");
+    }
+
+    ReferenceTsvService(OSS oss, ObjectMapper objectMapper, String bucket, String prefix)
+    {
+        this.prefix = prefix;
         this.oss = oss;
         this.objectMapper = objectMapper;
         this.bucket = bucket;
@@ -101,14 +109,14 @@ public class ReferenceTsvService
         do
         {
             ListObjectsRequest request = new ListObjectsRequest(bucket);
-            request.setPrefix(PREFIX);
+            request.setPrefix(prefix);
             request.setMarker(marker);
             request.setMaxKeys(1000);
             ObjectListing listing = oss.listObjects(request);
             for (var object : listing.getObjectSummaries())
             {
                 String key = object.getKey();
-                if (!key.matches(PREFIX + "[0-9a-f-]{36}/meta\\.json")) continue;
+                if (!key.matches(prefix + "[0-9a-f-]{36}/meta\\.json")) continue;
                 try (var input = oss.getObject(bucket, key).getObjectContent())
                 {
                     result.add(objectMapper.readValue(input, ReferenceTsvVersion.class));
@@ -203,6 +211,12 @@ public class ReferenceTsvService
         return new Page(List.of(COLUMNS), matches.subList(from, to), matches.size(), page, size);
     }
 
+    public Page rawRows(String id) throws IOException
+    {
+        List<Row> rows = readAllRows(id);
+        return new Page(List.of(COLUMNS), rows, rows.size(), 1, rows.size());
+    }
+
     List<Row> readAllRows(String id) throws IOException
     {
         List<String[]> values = parse(sourceBytes(id));
@@ -294,8 +308,8 @@ public class ReferenceTsvService
         if (id == null || !id.matches("[0-9a-f-]{36}")) throw new IllegalArgumentException("版本标识无效");
     }
 
-    private static String sourceKey(String id) { return PREFIX + id + "/source.tsv"; }
-    private static String metaKey(String id) { return PREFIX + id + "/meta.json"; }
+    private String sourceKey(String id) { return prefix + id + "/source.tsv"; }
+    private String metaKey(String id) { return prefix + id + "/meta.json"; }
 
     public record Row(int line, String[] values) {}
     public record Page(List<String> columns, List<Row> rows, int total, int page, int size) {}

@@ -60,7 +60,7 @@ public class ReferenceTsvClassificationService
         return new Result(COLUMNS, classified, generalCount, groups.size() - generalCount);
     }
 
-    private String displayDialect(String pinyin)
+    static String displayDialect(String pinyin)
     {
         try
         {
