@@ -31,3 +31,4 @@ build/
 
 *.properties
 /.mvn-cache/
+/data/dictionary-text/
