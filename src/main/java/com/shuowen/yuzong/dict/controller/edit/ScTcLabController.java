@@ -32,17 +32,20 @@ public class ScTcLabController
         return APIResponse.success();
     }
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.shuowen.yuzong.user.service.UserService userService;
+
     @GetMapping("/rich-text")
-    public APIResponse<String> readRichText()
+    public APIResponse<String> readRichText(@org.springframework.web.bind.annotation.RequestHeader("X-Auth-Token") String token)
     {
-        return APIResponse.success(KV.get(RICH_TEXT_KEY));
+        return APIResponse.success(KV.get(RICH_TEXT_KEY + ":" + userService.getUserByToken(token).getId()));
     }
 
     @PostMapping("/rich-text")
     @Transactional
-    public APIResponse<Void> writeRichText(@RequestBody String value)
+    public APIResponse<Void> writeRichText(@org.springframework.web.bind.annotation.RequestHeader("X-Auth-Token") String token, @RequestBody String value)
     {
-        KV.set(RICH_TEXT_KEY, value);
+        KV.set(RICH_TEXT_KEY + ":" + userService.getUserByToken(token).getId(), value);
         return APIResponse.success();
     }
 }
