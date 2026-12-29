@@ -1,4 +1,11 @@
-package com.shuowen.yuzong.ysw.linguistic;
+package com.shuowen.yuzong.ysw.alphabet.transfer;
+
+import com.shuowen.yuzong.ysw.alphabet.catalog.Alphabet;
+import com.shuowen.yuzong.util.text.ScTcText;
+import com.shuowen.yuzong.util.core.Language;
+import java.util.Map;
+import java.util.List;
+import org.springframework.stereotype.Component;
 
 import com.shuowen.yuzong.linguistics.Mandarin.HanPinyin;
 import com.shuowen.yuzong.linguistics.Mandarin.HanLPinyinTool;
@@ -9,8 +16,16 @@ import java.text.Normalizer;
 import java.util.*;
 import java.util.regex.Pattern;
 
-public class JianTuan
+@Component
+public class JianTuan implements Converter
 {
+    @Override
+    public void register(TransferRegistry registry)
+    {
+        registry.add(Alphabet.JianTuan, "format", "判斷尖團音", Text.class, List.of(),
+                (input, language) -> format(ScTcText.get(input.text(), Language.SC).toString()));
+    }
+
     private static final String DATA = """
             团音ji 几饥肌虮机讥玑矶麂已记纪忌跽奇寄剞畸骑基箕幾畿吉佶姞髻技伎妓既暨季悸冀骥及级岌芨汲圾屐亟极洎棘稽垍殛继急计激姬蓟击戟觊筓偈给乩鸡
             尖音zï 积蹟绩渍碛勣脊嵴瘠膌蹐塉鶺济挤剂跻穧荠嚌霁鲚齑齊齌齍齎即鲫唧耤踖藉籍跡迹疾蒺嫉祭际穄寂潗集赍稷辑楫戢濈

@@ -1,4 +1,9 @@
-package com.shuowen.yuzong.ysw.linguistic;
+package com.shuowen.yuzong.ysw.alphabet.transfer;
+
+import com.shuowen.yuzong.ysw.alphabet.catalog.Alphabet;
+import java.util.Map;
+import java.util.List;
+import org.springframework.stereotype.Component;
 
 import com.hankcs.hanlp.HanLP;
 import com.shuowen.yuzong.linguistics.Mandarin.HanLPinyinTool;
@@ -10,9 +15,25 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.function.UnaryOperator;
 
-public final class ConfigurableMandarinTransfer
+@Component
+public final class ConfigurableMandarinTransfer implements Converter
 {
-    private ConfigurableMandarinTransfer() {}
+    record Request(String text, boolean tone, boolean segment)
+    {
+        Request
+        {
+            Converter.requireText(text);
+        }
+    }
+
+    @Override
+    public void register(TransferRegistry registry)
+    {
+        registry.add(Alphabet.PascalPinyin, "format", "漢語文本→轉寫", Request.class, List.of(
+                new Option("tone", "標記聲調", false, null),
+                new Option("segment", "分詞", true, null)),
+                (input, language) -> format(input.text(), input.tone(), input.segment()));
+    }
 
     private static final UnaryOperator<String> PASCAL = syllable ->
     {
