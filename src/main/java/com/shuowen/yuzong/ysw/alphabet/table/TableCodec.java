@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.StringJoiner;
+import java.util.stream.Collectors;
 import java.util.regex.Pattern;
 
 @Component
@@ -73,8 +74,7 @@ public class TableCodec
                         String cell = groupPath + "第" + (n + 1) + "格";
                         JsonNode value = group.get(n);
                         String content = legacy && value.isObject() ? legacyCell(value, cell) : text(value, cell);
-                        content = SPACE.matcher(content).replaceAll(" ").trim();
-                        if (content.isEmpty() || content.startsWith("- ")) invalid(cell + "内容无效");
+                        content = normalizeCell(content, cell);
                         group.set(n, json.getNodeFactory().textNode(content));
                     }
                 }
@@ -82,9 +82,22 @@ public class TableCodec
         }
     }
 
+    // 旧格子用空白分隔。新格子以换行分隔，子项内部的空格保留。
+    private String normalizeCell(String content, String path)
+    {
+        String normalized = content.lines().map(String::strip).filter(line -> !line.isEmpty())
+                .collect(Collectors.joining("\n"));
+        if (!normalized.contains("\n"))
+            normalized = SPACE.matcher(normalized).replaceAll("\n").strip();
+        if (normalized.isEmpty() || normalized.startsWith("-\n")) invalid(path + "内容无效");
+        String standard = normalized.split("\n", 2)[0];
+        if (SPACE.matcher(standard).find()) invalid(path + "主项不能包含空白");
+        return normalized;
+    }
+
     private String legacyCell(JsonNode value, String path)
     {
-        StringJoiner parts = new StringJoiner(" ");
+        StringJoiner parts = new StringJoiner("\n");
         parts.add(text(value.path("standard"), path));
         if (value.has("children"))
         {

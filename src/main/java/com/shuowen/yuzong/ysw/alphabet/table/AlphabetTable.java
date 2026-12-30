@@ -17,7 +17,7 @@ public record AlphabetTable(List<Grid> table)
     {
         static Item from(String value, String code)
         {
-            String[] parts = value.split(" ");
+            String[] parts = value.split("\n");
             String standard = parts[0];
             boolean exist = !"-".equals(standard);
             return new Item(exist, standard, exist ? code + "-" + standard : "-",
