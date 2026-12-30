@@ -1,4 +1,9 @@
-package com.shuowen.yuzong.ysw.linguistic;
+package com.shuowen.yuzong.ysw.alphabet.transfer;
+
+import com.shuowen.yuzong.ysw.alphabet.catalog.Alphabet;
+import java.util.Map;
+import java.util.List;
+import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
@@ -7,23 +12,36 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 /** 陰爻為 0，陽爻為 1，初爻為最低位。 */
-public final class Bagua
+@Component
+public final class Bagua implements Converter
 {
+    record Request(String text, String mode)
+    {
+        Request
+        {
+            Converter.requireText(text);
+            if (mode == null) throw new IllegalArgumentException("缺少转换模式");
+        }
+    }
+
+    @Override
+    public void register(TransferRegistry registry)
+    {
+        registry.add(Alphabet.Bagua, "encode", "文字→卦象", Request.class, List.of(),
+                (input, language) -> format(true, input.mode(), input.text()));
+        registry.add(Alphabet.Bagua, "decode", "卦象→文字", Request.class, List.of(),
+                (input, language) -> format(false, input.mode(), input.text()));
+    }
+
     private static final String YIN_YANG = "⚋⚊";
     private static final String FOUR = "⚏⚎⚍⚌";
     private static final String EIGHT = "☷☳☵☱☶☲☴☰";
     private static final String HEXAGRAMS = "䷁䷗䷆䷒䷎䷣䷭䷊䷏䷲䷧䷵䷽䷶䷟䷡䷇䷂䷜䷻䷦䷾䷯䷄䷬䷐䷮䷹䷞䷰䷛䷪䷖䷚䷃䷨䷳䷕䷑䷙䷢䷔䷿䷥䷷䷝䷱䷍䷓䷩䷺䷼䷴䷤䷸䷈䷋䷘䷅䷉䷠䷌䷫䷀";
     private static final String BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-    private Bagua() {}
-
-    public static String format(String mode, String text)
+    private static String format(boolean encode, String mode, String text)
     {
-        String[] parts = mode.split("-", 2);
-        if (parts.length != 2 || (!parts[0].equals("encode") && !parts[0].equals("decode")))
-            throw new IllegalArgumentException("無效的轉換模式");
-        boolean encode = parts[0].equals("encode");
-        return switch (parts[1])
+        return switch (mode)
         {
             case "base64" -> encode ? encodeBase64(text) : decodeBase64(text);
             case "binary" -> convertBytes(text, encode, YIN_YANG, 1, 8);

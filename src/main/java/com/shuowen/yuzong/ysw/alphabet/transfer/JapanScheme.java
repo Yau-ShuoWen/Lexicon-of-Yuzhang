@@ -1,11 +1,29 @@
-package com.shuowen.yuzong.ysw.linguistic;
+package com.shuowen.yuzong.ysw.alphabet.transfer;
+
+import com.shuowen.yuzong.ysw.alphabet.catalog.Alphabet;
+import java.util.List;
+import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-public class JapanScheme
+@Component
+public class JapanScheme implements Converter
 {
+    @Override
+    public void register(TransferRegistry registry)
+    {
+        registry.add(Alphabet.HiRaGaNa, "romaji-to-hiragana", "羅馬字→平假名", Text.class, List.of(),
+                (input, language) -> romajiToHiragana(input.text()));
+        registry.add(Alphabet.HiRaGaNa, "katakana-to-hiragana", "片假名→平假名", Text.class, List.of(),
+                (input, language) -> katakanaToHiragana(input.text()));
+        registry.add(Alphabet.KaTaKaNa, "romaji-to-katakana", "羅馬字→片假名", Text.class, List.of(),
+                (input, language) -> hiraganaToKatakana(romajiToHiragana(input.text())));
+        registry.add(Alphabet.KaTaKaNa, "hiragana-to-katakana", "平假名→片假名", Text.class, List.of(),
+                (input, language) -> hiraganaToKatakana(input.text()));
+    }
+
     private static final Map<String, String> ROMAJI_TO_HIRAGANA = new HashMap<>();
 
     static
@@ -75,18 +93,6 @@ public class JapanScheme
         {
             ROMAJI_TO_HIRAGANA.put(x[0], x[1]);
         }
-    }
-
-    public static String format(String funName, String s)
-    {
-        return switch (funName)
-        {
-            case "romaji-to-hiragana" -> romajiToHiragana(s);
-            case "katakana-to-hiragana" -> katakanaToHiragana(s);
-            case "romaji-to-katakana" -> hiraganaToKatakana(romajiToHiragana(s));
-            case "hiragana-to-katakana" -> hiraganaToKatakana(s);
-            default -> throw new IllegalArgumentException("不支持的日语转换：" + funName);
-        };
     }
 
     public static String romajiToHiragana(String input)

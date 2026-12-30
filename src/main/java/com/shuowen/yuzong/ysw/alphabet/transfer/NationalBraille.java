@@ -1,4 +1,8 @@
-package com.shuowen.yuzong.ysw.linguistic;
+package com.shuowen.yuzong.ysw.alphabet.transfer;
+
+import com.shuowen.yuzong.ysw.alphabet.catalog.Alphabet;
+import java.util.List;
+import org.springframework.stereotype.Component;
 
 import com.hankcs.hanlp.HanLP;
 import com.shuowen.yuzong.linguistics.Mandarin.HanLPinyinTool;
@@ -11,9 +15,26 @@ import java.util.Map;
 import java.util.Set;
 
 /** 国家通用盲文，依据 GF 0019-2018 的声韵母及标调规则。 */
-public final class NationalBraille
+@Component
+public final class NationalBraille implements Converter
 {
-    private NationalBraille() {}
+    record Request(String text, boolean tone, boolean omitTone, boolean segment)
+    {
+        Request
+        {
+            Converter.requireText(text);
+        }
+    }
+
+    @Override
+    public void register(TransferRegistry registry)
+    {
+        registry.add(Alphabet.NationalBraille, "format", "漢語文本→轉寫", Request.class, List.of(
+                new Option("tone", "標記聲調", true, null),
+                new Option("omitTone", "聲調省寫", true, "tone"),
+                new Option("segment", "分詞", true, null)),
+                (input, language) -> format(input.text(), input.tone(), input.tone() && input.omitTone(), input.segment()));
+    }
 
     private static final Map<String, String> INITIALS = Map.ofEntries(
             Map.entry("b", "⠃"),
